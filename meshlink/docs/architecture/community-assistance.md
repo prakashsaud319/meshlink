@@ -1,6 +1,6 @@
 # Community assistance implementation boundaries and user flow
 
-Status: architecture review; community assistance is **not implemented** in the current APK. The existing `Frame` supports HELLO, direct TEXT and a direct-session RECEIPT only. Room stores plaintext direct messages and the local routing UUID is not an authenticated long-term identity. The reviewed end-to-end encryption design required for private groups and sensitive requests is pending.
+Status: architecture review; community assistance is **not implemented** in the current APK. The existing `Frame` supports HELLO, direct TEXT and a direct-session RECEIPT only. Room stores plaintext direct messages and the local routing UUID is not an authenticated long-term identity. The proposed offline envelope design is in `offline-envelope-security.md`; it is not yet implemented or independently reviewed. Private groups and sensitive requests remain disabled.
 
 ## Check-in flow
 

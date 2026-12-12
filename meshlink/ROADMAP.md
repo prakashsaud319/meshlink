@@ -11,7 +11,7 @@ Four-week target: [SPRINT_PLAN.md](SPRINT_PLAN.md). GitHub: https://github.com/p
 - [ ] M1 gate: successful APK build, install, direct two-phone offline exchange and receipts in both directions.
 - [x] M2 partial: Room v1, durable outbox, drafts, startup recovery, exponential retry and deduplication source.
 - [ ] M2 gate: device persistence/process-death tests, migration tests, per-conversation drafts, richer message lifecycle and retention controls.
-- [ ] M3: reviewed identity and end-to-end encryption, Android Keystore, encrypted local storage, verified receipts, identity changes.
+- [ ] M3: reviewed identity and end-to-end encryption, Android Keystore, encrypted local storage, verified receipts, identity changes. A candidate design is documented in docs/architecture/offline-envelope-security.md; code and independent review are pending.
 - [ ] M4: consent-based encrypted store-and-forward, budgets, relay persistence, receipt return.
 - [ ] M5: complete mobile UX, onboarding, full Nepali review, dark theme and accessibility evaluation.
 - [ ] M6: community features, groups, check-ins and assistance lifecycle.
