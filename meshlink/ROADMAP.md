@@ -15,7 +15,7 @@ Four-week target: [SPRINT_PLAN.md](SPRINT_PLAN.md). GitHub: https://github.com/p
 - [ ] M4: consent-based encrypted store-and-forward, budgets, relay persistence, receipt return.
 - [ ] M5: complete mobile UX, onboarding, full Nepali review, dark theme and accessibility evaluation.
 - [ ] M6: community features, groups, check-ins and assistance lifecycle.
-- [ ] M7: MapLibre offline maps with licensed sources.
+- [ ] M7: MapLibre offline maps with licensed sources. MapLibre canvas exists; geographic package, download management, landmarks, resource layers and physical tests remain open.
 - [ ] M8: optional FastAPI/PostGIS services and consent-based sync.
 - [ ] M9: authenticated organisation dashboard.
 - [ ] M10: reproducible simulator and physical benchmarks.
