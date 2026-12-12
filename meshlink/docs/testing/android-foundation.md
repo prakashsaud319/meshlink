@@ -20,7 +20,7 @@ Requested scope: the fifteen native Android communication items. The complete 3,
 | Diagnostics | Actual session/peer states, database pending count, completed transport count, rejected frames, last exchange, bounded event codes | Never interpreted as range/topology/human acknowledgement |
 | Automated tests | JVM protocol, Kotlin permission/profile, Android Room/controller suites, Node checks | Record actual run results in PROJECT_STATUS.md |
 
-The fake transport exists only inside `app/src/androidTest`; the production factory always creates NearbyTransport. Instrumented tests use separately named SQLite databases and preferences. Their results verify persistence/controller behavior, not real radio links.
+The fake transport exists only inside `app/src/androidTest`; the production factory always creates NearbyTransport. Controller/storage tests use separately named SQLite databases and preferences; a read-only activity launch test uses normal application bootstrap without starting radios. Their results verify persistence/controller behavior, not real radio links.
 
 Important boundaries: routing UUIDs are not cryptographically verified contact identities. Nearby direct transport security does not provide an application end-to-end relay protocol. Relaying, gateway, maps and operational assistance remain disabled. Debug builds are for fictional testing. No physical two-phone communication is marked verified without a recorded hardware result.
 

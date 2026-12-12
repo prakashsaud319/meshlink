@@ -13,6 +13,8 @@ cd meshlink\apps\android
 
 Application APK: `meshlink/apps/android/app/build/outputs/apk/debug/app-debug.apk`. Alternatively download `meshlink-debug-apk` from a successful Actions run for the Kotlin foundation branch and extract its ZIP. Use the same extracted APK for both phones. The instrumentation-test APK is a separate testing artifact, not the application installer.
 
+Verified CI APK for source `0719fa8`: [download artifact](https://github.com/prakashsaud319/meshlink/actions/runs/48985217925/artifacts/16621970223). A local copy is `.tools/ci/final/meshlink-debug-apk/app-debug.apk` at repository root. SHA-256: `2a52ce96f6fd1b44e0fc4b2270dd0f6aae3d9093a2fdc0e3509a7f0087def520`.
+
 ## Connect and install
 
 On each phone enable Developer options and USB debugging yourself, connect a data-capable USB cable, and approve this computer's RSA prompt. If Windows does not detect a phone, install its manufacturer's USB driver. From the repository root after adding Platform Tools to PATH:

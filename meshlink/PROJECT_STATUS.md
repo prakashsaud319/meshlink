@@ -22,9 +22,15 @@ Repository: https://github.com/prakashsaud319/meshlink (private). Current branch
 - Local `npm test`: **25 passed, 0 failed** after Kotlin/source-resource updates.
 - Android resource XML parsed successfully; installation/download PowerShell scripts passed syntax parsing.
 - Earlier Java baseline: cloud Java compilation, APK assembly, lint and 20 JVM protocol tests passed. This is historical baseline evidence, not proof of the new Kotlin APK.
-- First Kotlin compile exposed an Int/Float layout-weight mismatch, corrected to `1f`. Run [48984008265](https://github.com/prakashsaud319/meshlink/actions/runs/48984008265) at `e096216` passed Kotlin compilation, APK assembly, all **28 JVM tests** (20 protocol + 8 Kotlin), lint (**0 errors, 17 warnings**) and **12 Android API 30 emulator tests**. Backup exclusions and offline language packaging were tightened afterward; final rebuild is pending.
+- First Kotlin compile exposed an Int/Float layout-weight mismatch, corrected to `1f`. Run [48984008265](https://github.com/prakashsaud319/meshlink/actions/runs/48984008265) at `e096216` passed Kotlin compilation, APK assembly, all **28 JVM tests** (20 protocol + 8 Kotlin), lint (**0 errors, 17 warnings**) and **12 Android API 30 emulator tests**. Backup exclusions and offline language packaging were tightened afterward. Final run [48985217925](https://github.com/prakashsaud319/meshlink/actions/runs/48985217925) at `0719fa8` passed compilation, assembly and all 28 JVM tests; lint reports **0 errors and 15 warnings**. All **12 Android API 30 emulator tests passed, 0 failures/errors/skips**, including the real activity launch, isolated Room persistence and controller/approval/receipt cases. Repository checks and secret scanning also passed. The final evidence update changes documentation only.
 - No physical devices returned by ADB. No real discovery, phone-to-phone text, destination receipt return, radio range, latency or battery result has been verified.
 - GitHub dependency review is unavailable for the private repository and is explicitly skipped; do not count that as a vulnerability review.
+
+## Built application
+
+Final application APK: workspace `.tools/ci/final/meshlink-debug-apk/app-debug.apk`, **3,115,975 bytes**. SHA-256: `2a52ce96f6fd1b44e0fc4b2270dd0f6aae3d9093a2fdc0e3509a7f0087def520`.
+
+[GitHub APK artifact](https://github.com/prakashsaud319/meshlink/actions/runs/48985217925/artifacts/16621970223). APK DEX inspection confirms the production NearbyTransport exists and the androidTest fake transport is absent. APK bytes/caches are local/Actions artifacts, not committed as source.
 
 ## Local development tools
 
@@ -36,7 +42,7 @@ Android command-line tools 19.0 downloaded, matched Google's official repository
 
 Routing UUIDs are not cryptographically verified contact identities. No reviewed application end-to-end envelope, signed receipt protocol, encrypted Room storage, relay, gateway, maps or operational assistance exists. Use fictional test messages. An approved malicious peer can still misrepresent identity/persistence. Independent security/privacy review is pending.
 
-Room schema and standalone protocol remain Java to preserve data/wire compatibility. One global draft and a latest-200 history view remain; full conversation/contact models and migration/retention controls are later work. Nepali translation needs native-speaker review. Foreground sessions stop on pause/rotation. Simultaneous request collisions, clock skew, background behavior and accessibility require device evaluation. Nearby/Kotlin metadata diagnostics from the older AGP lint engine remain tracked in the dependency report until the new run is inspected.
+Room schema and standalone protocol remain Java to preserve data/wire compatibility. One global draft and a latest-200 history view remain; full conversation/contact models and migration/retention controls are later work. Nepali translation needs native-speaker review. Foreground sessions stop on pause/rotation. Simultaneous request collisions, clock skew, background behavior and accessibility require device evaluation. Remaining lint warnings include intentionally durable preference commits, API-gated permission constants/attributes, SDK 35 being older than the latest target, available dependency upgrades and one unused tagline. They are not compilation errors; Nearby/Kotlin metadata-analysis limitations of the older AGP lint engine remain tracked in the dependency report.
 
 ## Resume / verification
 
