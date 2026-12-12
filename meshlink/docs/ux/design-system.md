@@ -7,3 +7,7 @@ Implemented navigation: Home, Chats, Nearby, Map, More. Maps and assistance expl
 Accessibility checklist pending physical evaluation: TalkBack order, all text at 200% scale, contrast calculations, landscape, large display, keyboard/insets, touch targets, visible focus, status announcements and navigation semantics. No claim of completed accessibility audit.
 
 The supplied [navigation reference](navigation-reference.png) is retained as a product-flow reference. Its map, check-in, assistance and tracking nodes are future scope; no screen or diagram is treated as proof of implemented radio communication or emergency response. The Kotlin foundation keeps the five stable destinations and implements profile/nearby/chat/diagnostics behavior first.
+
+## Liquid glass pass — 2026-12-12
+
+The working native screens now use a soft three-stop background gradient, translucent white panels with a one-dp cool border, restrained elevation and rounded corners. Home connection counters, real Nearby endpoint rows, chat bubbles and the bottom navigation use the same surface treatment. Primary actions use opaque deep green for readable text and clear touch targets. This is a visual treatment only; it does not imply that unavailable map, check-in, assistance or relay functionality exists. Blur is deliberately omitted on older Android versions, so text remains legible and scrolling stays light. Dark-mode and 200% text/device accessibility review remain open.

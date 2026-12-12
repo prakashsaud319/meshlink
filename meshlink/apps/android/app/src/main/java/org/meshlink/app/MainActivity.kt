@@ -8,6 +8,7 @@ import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
@@ -39,6 +40,21 @@ class MainActivity : Activity() {
     private var visible = false
     private val navy = Color.rgb(16, 36, 58)
     private val secondary = Color.rgb(82, 97, 116)
+    private val glassStroke = Color.rgb(192, 211, 229)
+
+    private fun glass(radius: Int = 20, fill: Int = Color.argb(236, 255, 255, 255)) = GradientDrawable().apply {
+        shape = GradientDrawable.RECTANGLE
+        cornerRadius = dp(radius).toFloat()
+        setColor(fill)
+        setStroke(dp(1), glassStroke)
+    }
+
+    private fun panel() = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(dp(16), dp(12), dp(16), dp(12))
+        background = glass()
+        elevation = dp(3).toFloat()
+    }
 
     override fun attachBaseContext(base: Context) {
         val config = Configuration(base.resources.configuration)
@@ -65,7 +81,9 @@ class MainActivity : Activity() {
     private fun label(id: Int, size: Int = 16) = text(getString(id), size)
     private fun button(id: Int, action: () -> Unit) = Button(this).apply {
         setText(id); isAllCaps = false; textSize = 16f; minHeight = dp(56)
-        setTextColor(Color.rgb(18, 99, 206)); setOnClickListener { action() }
+        setTextColor(Color.WHITE)
+        backgroundTintList = ColorStateList.valueOf(Color.rgb(0, 91, 68))
+        setOnClickListener { action() }
     }
     private fun input(id: Int) = EditText(this).apply { setHint(id); textSize = 16f; minHeight = dp(56); setTextColor(navy) }
     private fun note(id: Int) { AlertDialog.Builder(this).setMessage(id).setPositiveButton(android.R.string.ok, null).show() }
@@ -74,7 +92,8 @@ class MainActivity : Activity() {
         val current = controller ?: return
         history = null; composer = null
         val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL; setBackgroundColor(Color.rgb(245, 247, 250))
+            orientation = LinearLayout.VERTICAL
+            background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(Color.rgb(229, 243, 240), Color.rgb(245, 247, 250), Color.rgb(223, 235, 249)))
             setPadding(dp(20), dp(12), dp(20), dp(8))
             setOnApplyWindowInsetsListener { view, insets ->
                 view.setPadding(dp(20), dp(12) + insets.systemWindowInsetTop, dp(20), dp(8) + insets.systemWindowInsetBottom); insets
@@ -86,7 +105,7 @@ class MainActivity : Activity() {
         root.addView(status)
         val scroll = ScrollView(this)
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
-        content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, dp(8), 0, dp(8)) }
         scroll.addView(content)
         if (current.profile.name.isBlank()) profile() else {
             when (route) {
@@ -96,11 +115,15 @@ class MainActivity : Activity() {
                 "more" -> diagnostics(current.state.value)
                 else -> home(current.state.value)
             }
-            val navigation = LinearLayout(this)
+            val navigation = LinearLayout(this).apply { background = glass(20); setPadding(dp(4), dp(4), dp(4), dp(4)) }
             val navScroll = HorizontalScrollView(this).apply { addView(navigation) }
             root.addView(navScroll)
             listOf(R.string.home to "home", R.string.chats to "chats", R.string.nearby to "nearby", R.string.map to "map", R.string.more to "more").forEach { (id, name) ->
-                navigation.addView(button(id) { route = name; draw() }.apply { isSelected = route == name })
+                navigation.addView(button(id) { route = name; draw() }.apply {
+                    isSelected = route == name
+                    minHeight = dp(48)
+                    backgroundTintList = ColorStateList.valueOf(if (isSelected) Color.rgb(0, 91, 68) else Color.rgb(72, 94, 110))
+                })
             }
         }
         setContentView(root); root.requestApplyInsets()
@@ -125,9 +148,11 @@ class MainActivity : Activity() {
     }
     private fun home(snapshot: SessionSnapshot) {
         content.addView(label(R.string.welcome, 26))
-        content.addView(text(getString(R.string.saved_profile, controller?.profile?.name.orEmpty()), color = secondary))
-        content.addView(text(getString(R.string.connected_count, snapshot.peers.count { it.phase == PeerPhase.CONNECTED })))
-        content.addView(text(getString(R.string.pending_count, snapshot.pending)))
+        content.addView(panel().apply {
+            addView(text(getString(R.string.saved_profile, controller?.profile?.name.orEmpty()), color = secondary))
+            addView(text(getString(R.string.connected_count, snapshot.peers.count { it.phase == PeerPhase.CONNECTED })))
+            addView(text(getString(R.string.pending_count, snapshot.pending)))
+        }, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
         content.addView(button(if (snapshot.running || snapshot.starting) R.string.stop else R.string.start) { toggleSession() })
         content.addView(button(R.string.chats) { route = "chats"; draw() })
         content.addView(button(R.string.nearby) { route = "nearby"; draw() })
@@ -143,12 +168,14 @@ class MainActivity : Activity() {
         content.addView(label(R.string.devices, 20))
         if (snapshot.peers.isEmpty()) content.addView(label(R.string.no_devices))
         snapshot.peers.forEach { peer ->
-            content.addView(text(peer.alias, 17))
-            content.addView(label(phaseLabel(peer.phase), 14))
+            val peerPanel = panel()
+            content.addView(peerPanel, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
+            peerPanel.addView(text(peer.alias, 17))
+            peerPanel.addView(label(phaseLabel(peer.phase), 14))
             if (peer.phase in setOf(PeerPhase.DISCOVERED, PeerPhase.DISCONNECTED)) {
-                content.addView(button(R.string.connect) { controller?.request(peer.endpoint) })
+                peerPanel.addView(button(R.string.connect) { controller?.request(peer.endpoint) })
             } else if (peer.phase in setOf(PeerPhase.CONNECTED, PeerPhase.NEGOTIATING, PeerPhase.APPROVED)) {
-                content.addView(button(R.string.disconnect) { controller?.disconnect(peer.endpoint) })
+                peerPanel.addView(button(R.string.disconnect) { controller?.disconnect(peer.endpoint) })
             }
         }
     }
@@ -201,7 +228,8 @@ class MainActivity : Activity() {
         snapshot.messages.forEach { message ->
             val card = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(8), dp(16), dp(8))
-                background = GradientDrawable().apply { setColor(if (message.incoming) Color.WHITE else Color.rgb(225, 237, 252)); cornerRadius = dp(16).toFloat() }
+                background = glass(16, if (message.incoming) Color.argb(240, 255, 255, 255) else Color.argb(240, 218, 239, 232))
+                elevation = dp(2).toFloat()
             }
             list.addView(card, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
             card.addView(text(snapshot.contacts[message.peer].orEmpty(), 14, secondary))
