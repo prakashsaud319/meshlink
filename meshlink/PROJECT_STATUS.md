@@ -1,5 +1,33 @@
 # MeshLink project status
 
+## Sprint 1 current status — 2026-12-12
+
+Repository: https://github.com/prakashsaud319/meshlink (private). All initial project source is uploaded. Active branch: `codex/sprint-1-toolchain`; draft PR: https://github.com/prakashsaud319/meshlink/pull/5. Four weekly sprint issues are #1–#4. Planning window: 12 December 2026–8 January 2027; see SPRINT_PLAN.md. This is a development target, not production-release evidence.
+
+Cloud CI now provides genuine build evidence: Java compilation, Room annotation processing, debug APK assembly and **20 JVM protocol tests passed with zero failures**. Downloaded HTML test summary and generated Room schema were inspected locally. The schema is committed. Initial lint errors were API-27 navigation styling and 42 missing Nepali resource keys; fixes are committed. **Follow-up Android build, lint, repository tests and secret scanning all passed** for commit `451d0f9db88a1fbea3d75cdc89df99103de95f84` in PR run https://github.com/prakashsaud319/meshlink/actions/runs/48981302126. Nearby Kotlin metadata analysis diagnostics remain a documented compatibility limitation. **25 local Node tests pass**, including full English/Nepali key coverage. Translation quality still requires native-speaker review.
+
+GitHub secret scanning passes. Private-repository dependency review is unavailable without the required GitHub feature and is explicitly skipped, not counted as a security review. Draft PR remains unmerged. Two-phone discovery, offline text exchange, destination receipt behavior, instrumented Room persistence and physical relay are still **NOT VERIFIED**.
+
+Local downloads are active Windows BITS jobs: JDK 17, Android command-line tools, Python, Android Studio and Docker Desktop. They are resumable but incomplete; **no local installation has been verified**. Git and Node already work. Files remain under ignored `.tools/installers/`, outside GitHub. The browser also reached the official JDK Save dialog; the owner completed that manual step and a partial browser download was verified on Desktop. See docs/setup/toolchain-downloads.md.
+
+Resume from repository root:
+
+```powershell
+git status
+git pull --ff-only
+npm test
+.\meshlink\scripts\dev-downloads.ps1
+# Only finalizes jobs already transferred and verifies available checksums/signatures:
+.\meshlink\scripts\dev-downloads.ps1 -Finalize
+gh pr checks 5 --repo prakashsaud319/meshlink
+```
+
+Debug APK artifact: https://github.com/prakashsaud319/meshlink/actions/runs/48981135335/artifacts/16620010313 (experimental, test messages only). The latest PR run also publishes an APK artifact. Next: finish local toolchain downloads/installation, install the same APK on two owner-controlled phones and execute the physical checklist. No real message, device range, battery or emergency-response result has been fabricated.
+
+## Historical initial bootstrap record
+
+The following records describe the earlier source-only session, before GitHub CI was available. Current results above supersede its toolchain/build status.
+
 Session: 2026-12-12, Asia/Kathmandu. Current gate: **M0 build compatibility / M1 real two-phone verification pending**. Source is an experimental implementation, not a completed production communication platform.
 
 ## Implemented this session

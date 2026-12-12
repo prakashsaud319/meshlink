@@ -9,6 +9,7 @@ test('English string resources have unique keys and Nepali keys resolve',async()
   const keys=s=>[...s.matchAll(/<string name="([^"]+)"/g)].map(m=>m[1]);
   const en=keys(await read('apps/android/app/src/main/res/values/strings.xml')),ne=keys(await read('apps/android/app/src/main/res/values-ne/strings.xml'));
   assert.equal(new Set(en).size,en.length);assert.equal(new Set(ne).size,ne.length);for(const key of ne)assert.ok(en.includes(key),key);
+  assert.deepEqual([...en].sort(),[...ne].sort(),'Initial Nepali resources must cover every English key');
 });
 test('all directly referenced string IDs exist',async()=>{
   const resources=await read('apps/android/app/src/main/res/values/strings.xml');

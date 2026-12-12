@@ -1,0 +1,26 @@
+# Toolchain download queue
+
+Authorized by the project owner on 2026-12-12. Windows BITS jobs named `MeshLink ...` download official vendor packages into the ignored workspace `.tools/installers/` directory. Jobs persist across development sessions and resume after network interruptions; downloads are not installations. The network is slow, so no completion time is promised.
+
+Queued: Temurin JDK 17, Android command-line tools, Android Studio, Python 3.13, Docker Desktop. Git and Node are already available. Gradle is managed by the checked wrapper. Android SDK Platform 35, Build Tools 35.0.0 and platform tools/ADB are installed through SDK Manager after the command-line tools are available. Backend Python packages/PostGIS images will be pinned when backend implementation begins.
+
+From the repository root:
+
+```powershell
+# Show current BITS job states and progress:
+.\meshlink\scripts\dev-downloads.ps1
+# Create missing jobs without duplicating existing ones:
+.\meshlink\scripts\dev-downloads.ps1 -Start
+# Complete finished transfers and check available checksums/signatures:
+.\meshlink\scripts\dev-downloads.ps1 -Finalize
+```
+
+The script never launches installers, deletes jobs or changes Windows security/virtualisation settings. Do not run a package that fails verification. Android command-line archive checksum still needs validation against vendor repository metadata. Signed Python/Docker installers show signer information during finalization. Installer versions and source URLs are recorded in `scripts/dev-downloads.json`.
+
+Official sources:
+- https://adoptium.net/temurin/releases/?arch=x64&os=windows&package=jdk&version=17
+- https://developer.android.com/studio
+- https://www.python.org/downloads/windows/
+- https://docs.docker.com/desktop/setup/install/windows-install/
+
+The computer-use workflow also opened the official Temurin download in Brave. Its Save modal could not be targeted by the UI tool; the owner completed that Save step and a partial `.crdownload` file was verified on Desktop. That browser download is separate from the managed BITS queue and should not be mistaken for a verified installation.
