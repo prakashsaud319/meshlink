@@ -23,4 +23,4 @@ Official sources:
 - https://www.python.org/downloads/windows/
 - https://docs.docker.com/desktop/setup/install/windows-install/
 
-The computer-use workflow also opened the official Temurin download in Brave. Its Save modal could not be targeted by the UI tool; a manual Save click was requested. That browser download is separate from the managed BITS queue and should not be mistaken for a verified installation.
+The computer-use workflow also opened the official Temurin download in Brave. Its Save modal could not be targeted by the UI tool; the owner completed that Save step and a partial `.crdownload` file was verified on Desktop. That browser download is separate from the managed BITS queue and should not be mistaken for a verified installation.
