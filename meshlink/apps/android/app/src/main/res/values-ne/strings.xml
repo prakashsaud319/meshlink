@@ -1,8 +1,50 @@
 <resources>
-    <!-- Initial translation; native-speaker review required. Other strings fall back to English. -->
+    <!-- Initial complete translation; native-speaker review remains required. -->
     <string name="app_name">MeshLink</string><string name="home">गृह</string><string name="chats">कुराकानी</string><string name="nearby">नजिकका उपकरण</string><string name="map">नक्सा</string><string name="more">थप</string>
     <string name="welcome">जहाँ भए पनि सम्पर्कमा रहनुहोस्।</string><string name="profile">स्थानीय प्रोफाइल बनाउनुहोस्</string><string name="name">देखिने नाम</string><string name="create">प्रोफाइल बनाउनुहोस्</string>
     <string name="start">नजिकको सत्र सुरु गर्नुहोस्</string><string name="stop">सबै नेटवर्क गतिविधि रोक्नुहोस्</string><string name="cancel">रद्द गर्नुहोस्</string><string name="continue_action">अगाडि बढ्नुहोस्</string>
     <string name="experimental">प्रयोगात्मक · परीक्षण सन्देश मात्र</string><string name="send">सन्देश लाममा राख्नुहोस्</string><string name="message_hint">सन्देश लेख्नुहोस्</string>
     <string name="safe">म सुरक्षित छु</string><string name="assistance">सहायता अनुरोध</string>
+    <string name="tagline">कनेक्टिभिटीभन्दा परको सञ्चार</string>
+    <string name="limitations">सन्देश पुग्ने ग्यारेन्टी हुँदैन। सहभागी उपकरणहरू प्रयोगयोग्य दूरीभित्र आउनुपर्छ। MeshLink आधिकारिक आपत्कालीन सेवाको विकल्प होइन। यस संस्करणमा छेउदेखि छेउसम्म पहिचान प्रमाणीकरण छैन; संवेदनशील जानकारी प्रयोग नगर्नुहोस्।</string>
+    <string name="invalid_name">२ देखि ४० अक्षरको नाम लेख्नुहोस्।</string>
+    <string name="profile_note">क्लाउड खाताबिना चल्छ। २–४० अक्षर प्रयोग गर्नुहोस्। नजिकका उपकरणमा तपाईंको नाम प्रसारण हुँदैन।</string>
+    <string name="active">नजिकको सत्र सक्रिय छ · १५ मिनेटपछि रोकिन्छ</string>
+    <string name="starting">नजिकको सत्र सुरु हुँदैछ…</string>
+    <string name="stopped">नजिकको सत्र रोकिएको छ</string>
+    <string name="permissions">नजिकका उपकरणमा पहुँच</string>
+    <string name="permission_note">Bluetooth र नजिकको Wi-Fi अनुमतिले उपकरण खोज्न मद्दत गर्छ। Android १२ र अघिका संस्करणमा उपकरण खोज्न स्थान अनुमति पनि चाहिन्छ। MeshLink ले तपाईंको स्थान सङ्कलन वा साझा गर्दैन। Bluetooth र Wi-Fi खोल्नुहोस्; पुराना Android संस्करणमा स्थान सेवा पनि खोल्नुपर्ने हुन सक्छ। एपबाट बाहिरिँदा सत्र रोकिन्छ। सत्र चलिरहँदा कुराकानी खोल्न सक्नुहुन्छ।</string>
+    <string name="denied">आवश्यक पहुँच अनुमति प्राप्त भएन। फेरि प्रयास गर्न सुरु गर्नुहोस् वा Android सेटिङमा MeshLink का अनुमति हेर्नुहोस्।</string>
+    <string name="network_error">जडान उपलब्ध छैन। अनुमति, Bluetooth, Wi-Fi र Google Play services जाँचेर सत्र रोकी फेरि सुरु गर्नुहोस्।</string>
+    <string name="play_error">Google Play services उपलब्ध छैन वा अद्यावधिक चाहिन्छ। सत्र सुरु गर्नुअघि स्थापना वा अद्यावधिक गर्नुहोस्।</string>
+    <string name="storage_error">स्थानीय भण्डारण उपलब्ध छैन। फेरि प्रयास गर्न एप पुनः खोल्नुहोस्। पुरानो डाटा मेटिएको छैन।</string>
+    <string name="storage_limit">स्थानीय सन्देश भण्डारण भरिएको छ। नयाँ सन्देश लाममा राखिएको छैन।</string>
+    <string name="invalid_frame">असमर्थित वा अमान्य सन्देश अस्वीकार गरियो।</string>
+    <string name="invalid_text">बढीमा २,००० अक्षर र ८,००० UTF-8 बाइटको मान्य पाठ प्रयोग गर्नुहोस्।</string>
+    <string name="connect">जडान अनुरोध गर्नुहोस्</string>
+    <string name="devices">नजिकका उपकरणहरू</string>
+    <string name="no_devices">कुनै उपकरण भेटिएन। दुवै फोनमा सत्र सुरु गरी यो पर्दा खुला राख्नुहोस्।</string>
+    <string name="compare">जडान कोड तुलना गर्नुहोस्</string>
+    <string name="compare_note">उपकरण: %1$s\n\nकोड: %2$s\n\nदुवै फोनका कोड प्रत्यक्ष तुलना गर्नुहोस्। कोड मिलेमा मात्र स्वीकृत गर्नुहोस्। यसले यो सत्र प्रमाणित गर्छ, स्थायी सम्पर्क पहिचान होइन।</string>
+    <string name="approve">कोड मिल्यो · स्वीकृत गर्नुहोस्</string>
+    <string name="connected_count">स्वीकृत प्रोटोकल सत्र: %1$d</string>
+    <string name="reject">अस्वीकार गर्नुहोस्</string>
+    <string name="compose">नयाँ परीक्षण सन्देश</string>
+    <string name="recipient">प्रापक</string>
+    <string name="no_contacts">पहिले अर्को फोनसँग जडान गरी मिलेको कोड स्वीकृत गर्नुहोस्। अफलाइन लामका लागि त्यसको राउटिङ सन्दर्भ सुरक्षित हुनेछ।</string>
+    <string name="history">हालका सन्देशहरू</string>
+    <string name="no_messages">अहिलेसम्म सन्देश छैन। सन्देश सुरक्षित भएपछि इतिहास यहाँ देखिनेछ।</string>
+    <string name="cancelled">यस उपकरणमा रद्द गरियो</string>
+    <string name="delivered">प्रापक उपकरणमा सन्देश सुरक्षित भयो · पढेको पुष्टि होइन</string>
+    <string name="expired">पुगेको पुष्टि हुनुअघि म्याद सकियो</string>
+    <string name="incoming">यस उपकरणमा प्राप्त भयो</string>
+    <string name="queued">यस उपकरणमा सुरक्षित छ · जडान पर्खिरहेको छ</string>
+    <string name="retry">फेरि प्रयास गर्न पर्खिरहेको छ</string>
+    <string name="transferring">पठाउने प्रयास भयो · प्रापकको पुष्टि पर्खिरहेको छ</string>
+    <string name="map_unavailable">यस संस्करणमा अफलाइन नक्सा लागू गरिएको छैन। नक्सा डाटा वा स्थान सङ्कलन हुँदैन।</string>
+    <string name="settings_note">सन्देश रिले: बन्द\nइन्टरनेट गेटवे: बन्द\nस्थान साझेदारी: बन्द\nक्लाउड अपलोड: उपलब्ध छैन\nस्थानीय डाटाबेस: एपभित्र सीमित, भण्डारणमा इन्क्रिप्ट गरिएको छैन\nसत्र: एप खुला हुँदा मात्र, बढीमा १५ मिनेट</string>
+    <string name="future">यो सुविधा योजनामा छ। कुनै कुशलक्षेम सन्देश वा सहायता अनुरोध पठाइएको छैन।</string>
+    <string name="language">English / नेपाली</string>
+    <string name="language_review">नेपाली अनुवादलाई मातृभाषीबाट समीक्षा गराउन बाँकी छ।</string>
+    <string name="saved_profile">स्थानीय प्रोफाइल: %1$s</string>
 </resources>
