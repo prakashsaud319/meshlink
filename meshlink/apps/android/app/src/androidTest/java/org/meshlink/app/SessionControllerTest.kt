@@ -60,6 +60,17 @@ class SessionControllerTest {
         main { controller.approve("test-endpoint", false) }
         assertTrue(fake.sent.isEmpty()); assertFalse(fake.accepted)
     }
+    @Test fun localProfileAndDraftReopenWithoutCloudRegistration() {
+        main {
+            assertTrue(controller.profile.saveName("Fictional profile नमस्ते"))
+            controller.profile.draft("fictional offline draft")
+        }
+        val reopened = LocalProfileStore(context.getSharedPreferences(preferencesName, Context.MODE_PRIVATE))
+        assertEquals(controller.profile.identity, reopened.identity)
+        assertEquals("Fictional profile नमस्ते", reopened.name)
+        assertEquals("fictional offline draft", reopened.draft())
+        assertTrue(reopened.contacts().isEmpty())
+    }
     @Test fun receivedMessageIsDurableBeforeDestinationReceipt() {
         connect()
         val frame = Frame(Frame.Kind.TEXT, UUID.randomUUID(), peer, controller.profile.identity, clock + 60_000, "नमस्ते · fictional test")
