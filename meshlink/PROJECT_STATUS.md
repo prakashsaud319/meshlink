@@ -72,3 +72,7 @@ adb devices -l
 ```
 
 See `docs/setup/two-phones.md` for matching-code approval, an actual offline exchange in both directions, queue/restart checks and signing-key troubleshooting. Installation/build/emulator success is not physical communication evidence. No public deployment or external organisation contact occurred.
+
+## Liquid glass UI pass — 2026-12-12
+
+Commit `245a996` applies translucent rounded panels, cool borders, restrained elevation and a soft background gradient to the current native Home, Nearby, chat and bottom navigation. GitHub run [48987593035](https://github.com/prakashsaud319/meshlink/actions/runs/48987593035) passed repository checks, secret scanning, Android build/lint/unit checks and the Android emulator suite. This is a visual pass on the existing View UI, not a Compose migration or completion of the full M5 design system. Physical small/large/landscape, dark mode and 200% text/TalkBack review remain open.
