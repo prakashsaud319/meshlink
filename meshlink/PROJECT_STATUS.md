@@ -1,83 +1,82 @@
 # MeshLink project status
 
-## Sprint 1 current status — 2026-12-12
+Session date: 2026-12-12 (Asia/Kathmandu). Current milestone: **M1 — Kotlin native Android communication foundation**. Physical two-phone communication remains **UNVERIFIED**.
 
-Repository: https://github.com/prakashsaud319/meshlink (private). All initial project source is uploaded. Active branch: `codex/sprint-1-toolchain`; draft PR: https://github.com/prakashsaud319/meshlink/pull/5. Four weekly sprint issues are #1–#4. Planning window: 12 December 2026–8 January 2027; see SPRINT_PLAN.md. This is a development target, not production-release evidence.
+Repository: https://github.com/prakashsaud319/meshlink (private). Current branch: `codex/kotlin-android-foundation`. Draft PR: https://github.com/prakashsaud319/meshlink/pull/6, stacked on sprint bootstrap PR #5. The complete master brief and existing project documentation were reviewed; the supplied navigation diagram is retained as a product reference. The active scope is the fifteen Android foundation requirements, not unrelated web/dashboard work.
 
-Cloud CI now provides genuine build evidence: Java compilation, Room annotation processing, debug APK assembly and **20 JVM protocol tests passed with zero failures**. Downloaded HTML test summary and generated Room schema were inspected locally. The schema is committed. Initial lint errors were API-27 navigation styling and 42 missing Nepali resource keys; fixes are committed. **Follow-up Android build, lint, repository tests and secret scanning all passed** for commit `451d0f9db88a1fbea3d75cdc89df99103de95f84` in PR run https://github.com/prakashsaud319/meshlink/actions/runs/48981302126. Nearby Kotlin metadata analysis diagnostics remain a documented compatibility limitation. **25 local Node tests pass**, including full English/Nepali key coverage. Translation quality still requires native-speaker review.
+## Implemented source
 
-GitHub secret scanning passes. Private-repository dependency review is unavailable without the required GitHub feature and is explicitly skipped, not counted as a security review. Draft PR remains unmerged. Two-phone discovery, offline text exchange, destination receipt behavior, instrumented Room persistence and physical relay are still **NOT VERIFIED**.
+- Kotlin Android Studio app with JDK/JVM target 17, pinned Kotlin Android plugin, Nearby/Room/coroutines dependencies and Android manifest.
+- Version-aware permission coordinator: granted/not requested/denied/permanent denial, Play services/hardware/radio checks, explicit settings actions; no coordinates collected.
+- Offline local profile, Unicode validation, durable routing UUID and draft; no cloud login, phone number or email required.
+- Actual Nearby P2P_CLUSTER advertising/discovery, temporary session aliases, incoming requests, SDK authentication digits, explicit approval/rejection and real BYTES payloads.
+- Kotlin transport abstraction and immutable StateFlow snapshots; the production factory always creates NearbyTransport.
+- Real connection phases, explicit disconnect, stale callback/timer protection, 15-minute foreground-only sessions and permission-failure cleanup.
+- Room-backed text history/outbox, bounded retries, strict frame validation, duplicate suppression, original-expiry receipt checks and receiver persistence before destination receipt.
+- Clean native profile/Home/Nearby/Chats/More diagnostics, English/Nepali resources, actual pending/transfer/rejection/last-exchange values and bounded coded event history. No message body is logged in diagnostics.
+- Pure JVM protocol tests, Kotlin permission/profile tests, Android controller/database tests and a read-only native launch test. Fake transport is confined to androidTest; no fake users or successes are injected into the app.
+- Exact two-phone build/install/test guide and an installation script that does not erase app data.
 
-Local downloads are active Windows BITS jobs: JDK 17, Android command-line tools, Python, Android Studio and Docker Desktop. They are resumable but incomplete; **no local installation has been verified**. Git and Node already work. Files remain under ignored `.tools/installers/`, outside GitHub. The browser also reached the official JDK Save dialog; the owner completed that manual step and a partial browser download was verified on Desktop. See docs/setup/toolchain-downloads.md.
+## Real verification results
 
-Resume from repository root:
+- Local `npm test`: **25 passed, 0 failed** after Kotlin/source-resource updates.
+- Android resource XML parsed successfully; installation/download PowerShell scripts passed syntax parsing.
+- Earlier Java baseline: cloud Java compilation, APK assembly, lint and 20 JVM protocol tests passed. This is historical baseline evidence, not proof of the new Kotlin APK.
+- First Kotlin compile exposed an Int/Float layout-weight mismatch, corrected to `1f`. Run [48984008265](https://github.com/prakashsaud319/meshlink/actions/runs/48984008265) at `e096216` passed Kotlin compilation, APK assembly, all **28 JVM tests** (20 protocol + 8 Kotlin), lint (**0 errors, 17 warnings**) and **12 Android API 30 emulator tests**. Backup exclusions and offline language packaging were tightened afterward. Final run [48985217925](https://github.com/prakashsaud319/meshlink/actions/runs/48985217925) at `0719fa8` passed compilation, assembly and all 28 JVM tests; lint reports **0 errors and 15 warnings**. All **12 Android API 30 emulator tests passed, 0 failures/errors/skips**, including the real activity launch, isolated Room persistence and controller/approval/receipt cases. Repository checks and secret scanning also passed. The final evidence update changes documentation only.
+- No physical devices returned by ADB. No real discovery, phone-to-phone text, destination receipt return, radio range, latency or battery result has been verified.
+- GitHub dependency review is unavailable for the private repository and is explicitly skipped; do not count that as a vulnerability review.
+
+## Built application
+
+Final application APK: workspace `.tools/ci/final/meshlink-debug-apk/app-debug.apk`, **3,115,975 bytes**. SHA-256: `2a52ce96f6fd1b44e0fc4b2270dd0f6aae3d9093a2fdc0e3509a7f0087def520`.
+
+[GitHub APK artifact](https://github.com/prakashsaud319/meshlink/actions/runs/48985217925/artifacts/16621970223). APK DEX inspection confirms the production NearbyTransport exists and the androidTest fake transport is absent. APK bytes/caches are local/Actions artifacts, not committed as source.
+
+## Local development tools
+
+Python 3.13.17 and pip 26.2.2 were installed per-user from the signature-verified Python Software Foundation installer and verified. Executable: `%LOCALAPPDATA%\Programs\Python\Python313\python.exe`.
+
+Android command-line tools 19.0 downloaded, matched Google's official repository SHA1 `54a582f3bf73e04253602f2d1c80bd5868aac115` and were extracted to workspace `.tools/android-sdk/cmdline-tools/latest`. JDK 17, Android Studio and Docker Desktop downloads remain active/resumable through Windows BITS. Platform Tools 37.0.4 downloaded, matched the official checksum and were extracted to `.tools/android-sdk/platform-tools`; ADB 1.0.41 runs and finds no attached phones. SDK Platform 35/build tools downloads are queued; SDK installation needs a usable JDK. No local Android build is claimed yet.
+
+## Known limitations / technical debt
+
+Routing UUIDs are not cryptographically verified contact identities. No reviewed application end-to-end envelope, signed receipt protocol, encrypted Room storage, relay, gateway, maps or operational assistance exists. Use fictional test messages. An approved malicious peer can still misrepresent identity/persistence. ADR 005 selects a Tink HPKE/signature/Keystore prototype design for future implementation; independent security/privacy review is still pending. No encrypted envelope code is present.
+
+Room schema and standalone protocol remain Java to preserve data/wire compatibility. One global draft and a latest-200 history view remain; full conversation/contact models and migration/retention controls are later work. Nepali translation needs native-speaker review. Foreground sessions stop on pause/rotation. Simultaneous request collisions, clock skew, background behavior and accessibility require device evaluation. Remaining lint warnings include intentionally durable preference commits, API-gated permission constants/attributes, SDK 35 being older than the latest target, available dependency upgrades and one unused tagline. They are not compilation errors; Nearby/Kotlin metadata-analysis limitations of the older AGP lint engine remain tracked in the dependency report.
+
+## Resume / verification
+
+From the Git repository root:
 
 ```powershell
 git status
 git pull --ff-only
 npm test
-.\meshlink\scripts\dev-downloads.ps1
-# Only finalizes jobs already transferred and verifies available checksums/signatures:
 .\meshlink\scripts\dev-downloads.ps1 -Finalize
-gh pr checks 5 --repo prakashsaud319/meshlink
+gh pr checks 6 --repo prakashsaud319/meshlink
 ```
 
-Debug APK artifact: https://github.com/prakashsaud319/meshlink/actions/runs/48981135335/artifacts/16620010313 (experimental, test messages only). The latest PR run also publishes an APK artifact. Next: finish local toolchain downloads/installation, install the same APK on two owner-controlled phones and execute the physical checklist. No real message, device range, battery or emergency-response result has been fabricated.
-
-## Historical initial bootstrap record
-
-The following records describe the earlier source-only session, before GitHub CI was available. Current results above supersede its toolchain/build status.
-
-Session: 2026-12-12, Asia/Kathmandu. Current gate: **M0 build compatibility / M1 real two-phone verification pending**. Source is an experimental implementation, not a completed production communication platform.
-
-## Implemented this session
-
-- Preserved full master requirements; initialized structured monorepo, persistent roadmap and engineering rules.
-- M0 product/architecture decisions, permission matrix, privacy/threat model, dependency report, database/protocol/design documentation and setup guides.
-- Native Android Java source with local profile, version-aware permissions, real Nearby cluster discovery/advertising, temporary aliases, matching-code approval, protocol handshake and direct text payloads.
-- Room v1 message history/outbox, local draft, startup recovery, duplicate checks, bounded retries, message expiration, persisted destination receipts. No transport-success-to-delivered shortcut.
-- Five native destinations with truthful unavailable states for maps, assistance and check-ins. Partial Nepali resources and original vector logo.
-- Independent research simulator: ten seeded scenarios, three routing policies, consent/storage/budget/expiry controls, delayed receipts and labeled report exports.
-- CI source for Android checks, Node tests, dependency review and secret scanning. Remote CI not run.
-
-## Verification evidence
-
-- `npm test`: **25 passed, 0 failed** (simulator, repository invariants and text contrast). These do not verify Android runtime behavior.
-- All 9 Java source files parsed with `java-parser`: syntax accepted. This is not Java compilation or SDK API compatibility validation.
-- Android manifest and four resource XML files parsed successfully.
-- Simulator CLI ran sequential-relay and 100-node scenarios and exported JSON/CSV/Markdown/SVG; all outputs carry simulation labels.
-- Gradle wrapper JAR SHA-256 matches the upstream binary; Gradle distribution SHA-256 pinned.
-- Android command attempted: `gradlew.bat :core:protocol:test :app:assembleDebug :app:lintDebug`. **Blocked before execution:** JAVA_HOME unset / java absent. No APK built.
-- JDK/Android CLI downloads attempted from official distributors; requests stalled/timed out. Incomplete downloads remain under ignored workspace `.tools/`. Download processes were stopped; no global installation or configuration performed.
-- Pure JVM JUnit tests: written (20 tests), **NOT RUN** without Java. Room instrumented test: written, **NOT RUN** without SDK/device. No claim of zero Android test failures; those checks have not executed.
-- `git diff --check`: no whitespace errors in tracked diff; initial files are untracked and also inspected through repository tests/XML/source parsing.
-
-## Requires physical verification
-
-Two-phone offline exchange, actual discovery, matching-code flow, receiving persistence, receipt return, process restart, interrupted transfers, permission revocation, radio cleanup, device/Play services compatibility, TalkBack and large-font usability. Follow docs/testing/physical-devices.md. No device, range, battery, latency or physical multi-hop results are available.
-
-## Known limitations and technical debt
-
-No production identity keys/Keystore, end-to-end messaging encryption, encrypted Room storage, signed application receipts or identity-change verification. UUIDs are routing references only. Use fictional test messages. Approved malicious peers can misrepresent identity or persistence.
-
-Java/controller callbacks currently replace requested Kotlin Flow; full Kotlin/Compose modularisation is deferred. Foreground-only sessions stop on app pause/rotation and expire at 15 minutes. Simultaneous connection collisions may need manual retry. Clock skew and flood resistance require further design. App-private unencrypted history is capped at 10,000 records; deletion/export/retention UX is unfinished. One global draft, latest 200 messages view, no full conversation/contact/group model yet. Room schema export and migrations require a successful build and later schema version. No maps, live assistance, relaying or backend is available. Nepali translation is partial and unreviewed. No accessibility or independent security audit completed.
-
-## Next steps / exact resume commands
-
-Install JDK 17 and Android SDK 35 as described in docs/setup/windows.md. From this workspace:
+After configuring JDK 17 and SDK 35:
 
 ```powershell
-cd meshlink
-npm test
-npm run simulate -- simulator/scenarios/direct.json
-cd apps\android
-java -version
-.\gradlew.bat :core:protocol:test :app:testDebugUnitTest :app:assembleDebug :app:lintDebug
-adb devices -l
-# After installing the APK on owner-controlled test phones:
+cd meshlink\apps\android
+.\gradlew.bat :core:protocol:test :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug
 .\gradlew.bat :app:connectedDebugAndroidTest
 ```
 
-Resolve actual compiler/lint findings before marking compatibility complete. Install the same build on two phones; execute and record direct/offline/queue tests. Then expand M2 data model and review M3 security design before any relay or sensitive operational use. Preserve honest gate status in ROADMAP.md and CHANGELOG.md.
+From repository root, after connecting two owner-controlled phones and approving USB debugging:
 
-Created-file inventory: docs/testing/session-files.md. No pre-existing application files were modified; the workspace initially contained only `.git/`. No public deployment or external contact performed.
+```powershell
+adb devices -l
+.\meshlink\scripts\install-on-two-phones.ps1 -PhoneA SERIAL_A -PhoneB SERIAL_B
+```
+
+See `docs/setup/two-phones.md` for matching-code approval, an actual offline exchange in both directions, queue/restart checks and signing-key troubleshooting. Installation/build/emulator success is not physical communication evidence. No public deployment or external organisation contact occurred.
+
+## Liquid glass UI pass — 2026-12-12
+
+Commit `245a996` applies translucent rounded panels, cool borders, restrained elevation and a soft background gradient to the current native Home, Nearby, chat and bottom navigation. GitHub run [48987593035](https://github.com/prakashsaud319/meshlink/actions/runs/48987593035) passed repository checks, secret scanning, Android build/lint/unit checks and the Android emulator suite. This is a visual pass on the existing View UI, not a Compose migration or completion of the full M5 design system. Physical small/large/landscape, dark mode and 200% text/TalkBack review remain open.
+
+## Offline geography — 2026-12-12
+
+MapLibre Android 13.5.5 OpenGL dependency and a local empty development canvas were added on branch `codex/kotlin-android-foundation`. No map tile package, offline region download UI, saved landmark, current resource layer or location sharing is implemented. A resumable Geofabrik Nepal raw-source download is queued locally; it is not bundled or rendered. Map data licensing and remaining work are recorded in docs/architecture/offline-map-data.md. CI run [48989865424](https://github.com/prakashsaud319/meshlink/actions/runs/48989865424) passed repository checks, Android build/lint/unit checks, secret scanning and the Android emulator suite for the MapLibre canvas. No map-package rendering or offline-download test was possible because no package is installed. Do not mark M7 complete.

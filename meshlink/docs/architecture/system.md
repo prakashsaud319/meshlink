@@ -20,9 +20,15 @@ Sessions require visible app and explicit initiation, stop at onPause, end after
 
 Use Google's supported cluster strategy instead of inventing Bluetooth interoperability. Requires compatible Google Play services; AOSP-only devices are unsupported. Transport encryption protects only the approved direct connection. Multi-hop and application identity require a separate reviewed design.
 
-## ADR 002: small native Java foundation
+## ADR 002: initial native Java foundation (superseded for Android app code)
 
 Use Java 17, platform Android widgets, Room and a pure Java protocol module to minimize initial build surface. This deviates from the requested Kotlin Flow exposure; introduce Kotlin/Flow when expanding feature modules. Do not create empty Android feature modules. No dashboard UI before physical direct delivery.
+
+## ADR 004: Kotlin communication foundation
+
+The owner's explicit Kotlin requirement supersedes ADR 002 for Android UI, profile/permission coordination, transport and session management. Those components now use Kotlin, with immutable StateFlow snapshots observed by the native Activity. Preserve the existing Java Room entity/DAO/schema and standalone Java protocol module to keep data/wire compatibility and existing tests; there is no reason to rewrite working serialization or introduce empty feature modules. Kotlin/JVM target is 17. Fake transports remain confined to instrumentation tests. The production factory always uses the actual Nearby SDK.
+
+Every Nearby callback is scoped to a transport generation; session timers are scoped to session/endpoint generations. Late callbacks and timers cannot establish a stopped session. Receipts must match the approved peer, message ID and original expiry; receiving persistence precedes receipt emission. Profile/permission tests are pure JVM cases; Room/controller behavior runs on a separately isolated emulator. Neither test environment proves physical discovery or delivery.
 
 ## ADR 003: limited direct protocol
 

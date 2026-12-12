@@ -33,6 +33,6 @@ Three/four-phone encrypted relay, permanent identity verification, signed receip
 |---|---|---|
 | Two-phone offline exchange | NOT RUN | Hardware unavailable |
 | Destination receipt return | NOT RUN | Hardware unavailable |
-| Room reopen/dedup instrumented test | NOT RUN | No Android device attached |
+| Room reopen/dedup instrumented test | PASSED ON EMULATOR | API 30 CI run 48985217925; physical-device run still pending |
 | Physical relay | NOT IMPLEMENTED | M4 |
 | Battery/range/latency benchmark | NOT RUN | No measurements |

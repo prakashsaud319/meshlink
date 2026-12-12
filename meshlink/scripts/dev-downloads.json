@@ -10,8 +10,33 @@
     "name": "Android command-line tools",
     "file": "android-commandlinetools.zip",
     "url": "https://dl.google.com/android/repository/commandlinetools-win-13114758_latest.zip",
+    "sha1": "54a582f3bf73e04253602f2d1c80bd5868aac115",
     "sha256": null,
     "priority": "Foreground"
+  },
+  {
+    "name": "Android Platform Tools",
+    "file": "android-platform-tools.zip",
+    "url": "https://dl.google.com/android/repository/platform-tools_r37.0.4-win.zip",
+    "sha1": "1f41bf0a29e264e62226a9800c7e5b7c0f2b39e8",
+    "sha256": null,
+    "priority": "Foreground"
+  },
+  {
+    "name": "Android SDK Platform 35",
+    "file": "android-platform-35.zip",
+    "url": "https://dl.google.com/android/repository/platform-35-ext15_r01.zip",
+    "sha1": "ce757091f933b7ac646bf197ce8957cc73b95614",
+    "sha256": null,
+    "priority": "Normal"
+  },
+  {
+    "name": "Android Build Tools 35",
+    "file": "android-build-tools-35.zip",
+    "url": "https://dl.google.com/android/repository/build-tools_r35_windows.zip",
+    "sha1": "af059bb67cf7786f45ee0db85e2d24985df1b4b6",
+    "sha256": null,
+    "priority": "Normal"
   },
   {
     "name": "Android Studio",

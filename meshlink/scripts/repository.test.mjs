@@ -14,7 +14,7 @@ test('English string resources have unique keys and Nepali keys resolve',async()
 test('all directly referenced string IDs exist',async()=>{
   const resources=await read('apps/android/app/src/main/res/values/strings.xml');
   const names=new Set([...resources.matchAll(/<string name="([^"]+)"/g)].map(m=>m[1]));
-  for(const file of ['MainActivity.java','SessionController.java']) {
+  for(const file of ['MainActivity.kt','SessionController.kt','PermissionCoordinator.kt']) {
     const source=await read('apps/android/app/src/main/java/org/meshlink/app/'+file);
     for(const ref of source.matchAll(/(?<!android\.)R\.string\.(\w+)/g))assert.ok(names.has(ref[1]),`${file}: ${ref[1]}`);
   }
@@ -23,4 +23,6 @@ test('no location/contact/background permission slipped into manifest',async()=>
   const manifest=await read('apps/android/app/src/main/AndroidManifest.xml');
   assert.doesNotMatch(manifest,/ACCESS_BACKGROUND_LOCATION|READ_CONTACTS|SEND_SMS|foregroundServiceType/);
   assert.match(manifest,/android:allowBackup="false"/);assert.match(manifest,/usesCleartextTraffic="false"/);
+  assert.match(manifest,/android:fullBackupContent="false"/);
+  assert.match(manifest,/android:dataExtractionRules="@xml\/data_extraction_rules"/);
 });
