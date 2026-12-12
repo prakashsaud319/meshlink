@@ -1,0 +1,21 @@
+[project]
+name = "meshlink-api"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.168.0",
+  "uvicorn==0.38.0",
+  "SQLAlchemy==2.1.10",
+  "psycopg[binary]==3.3.2",
+  "alembic==1.17.2",
+  "pydantic-settings==2.11.0",
+]
+[project.optional-dependencies]
+test = ["pytest==9.0.1", "httpx==0.28.1"]
+[tool.pytest.ini_options]
+pythonpath = ["."]
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools]
+packages = ["app"]
