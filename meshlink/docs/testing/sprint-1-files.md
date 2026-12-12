@@ -20,4 +20,5 @@ M	meshlink/docs/ux/design-system.md
 A	meshlink/scripts/dev-downloads.json
 A	meshlink/scripts/dev-downloads.ps1
 M	meshlink/scripts/repository.test.mjs
-A	meshlink/docs/testing/sprint-1-files.md ``` 
+A	meshlink/docs/testing/sprint-1-files.md
+```
