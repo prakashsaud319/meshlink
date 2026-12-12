@@ -1,0 +1,83 @@
+name: Optional services
+on:
+  pull_request:
+    paths:
+      - "meshlink/services/api/**"
+      - "meshlink/apps/dashboard/**"
+      - "meshlink/infrastructure/docker/**"
+      - ".github/workflows/optional-services.yml"
+  push:
+    branches: [main]
+    paths:
+      - "meshlink/services/api/**"
+      - "meshlink/apps/dashboard/**"
+      - "meshlink/infrastructure/docker/**"
+      - ".github/workflows/optional-services.yml"
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    services:
+      postgis:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_DB: meshlink
+          POSTGRES_USER: meshlink
+          POSTGRES_PASSWORD: test_only_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U meshlink -d meshlink"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    defaults:
+      run:
+        working-directory: meshlink/services/api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -e ".[test]"
+      - run: python -m pytest -q
+      - name: Verify PostgreSQL and PostGIS migration
+        env:
+          MESHLINK_DATABASE_URL: postgresql+psycopg://meshlink:test_only_password@localhost:5432/meshlink
+        run: |
+          python -m alembic upgrade head
+          python -m alembic check
+          python -c "from sqlalchemy import create_engine,text; from app.config import settings; e=create_engine(settings().database_url); print(e.connect().execute(text('SELECT PostGIS_Version()')).scalar())"
+      - run: python -c "import json; from app.main import app; assert set(json.load(open('../../docs/api/openapi.json'))['paths']) == set(app.openapi()['paths'])"
+  dashboard:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: meshlink/apps/dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: meshlink/apps/dashboard/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+  compose-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      MESHLINK_DB_PASSWORD: local_ci_password_only
+      MESHLINK_BOOTSTRAP_TOKEN: local_ci_bootstrap_token_only_123456789
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose -f meshlink/infrastructure/docker/compose.yaml config -q
+      - run: docker compose -f meshlink/infrastructure/docker/compose.yaml up --build -d
+      - name: Check loopback services
+        run: |
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8000/health && curl --fail --silent --output /dev/null http://127.0.0.1:3000/; then exit 0; fi
+            sleep 2
+          done
+          docker compose -f meshlink/infrastructure/docker/compose.yaml logs --no-color --tail 80
+          exit 1
+      - if: always()
+        run: docker compose -f meshlink/infrastructure/docker/compose.yaml down -v

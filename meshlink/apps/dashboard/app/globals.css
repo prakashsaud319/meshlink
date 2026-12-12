@@ -1,0 +1,6 @@
+@import "tailwindcss";
+:root { color-scheme: light; }
+body { background: #f5f7fa; color: #142033; font-family: Arial, Helvetica, sans-serif; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #005b44; outline-offset: 3px; }

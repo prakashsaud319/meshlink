@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_DB: meshlink
+      POSTGRES_USER: meshlink
+      POSTGRES_PASSWORD: ${MESHLINK_DB_PASSWORD:?Set MESHLINK_DB_PASSWORD}
+    volumes:
+      - meshlink_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U meshlink -d meshlink"]
+      interval: 5s
+      retries: 10
+    networks: [internal]
+  api:
+    build: ../../services/api
+    environment:
+      MESHLINK_DATABASE_URL: postgresql+psycopg://meshlink:${MESHLINK_DB_PASSWORD}@db:5432/meshlink
+      MESHLINK_BOOTSTRAP_TOKEN: ${MESHLINK_BOOTSTRAP_TOKEN:?Set MESHLINK_BOOTSTRAP_TOKEN}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks: [internal]
+  dashboard:
+    build: ../../apps/dashboard
+    environment:
+      MESHLINK_API_URL: http://api:8000
+    depends_on: [api]
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks: [internal]
+networks:
+  internal:
+volumes:
+  meshlink_db:

@@ -16,8 +16,8 @@ Four-week target: [SPRINT_PLAN.md](SPRINT_PLAN.md). GitHub: https://github.com/p
 - [ ] M5: complete mobile UX, onboarding, full Nepali review, dark theme and accessibility evaluation.
 - [ ] M6: community features, groups, check-ins and assistance lifecycle.
 - [ ] M7: MapLibre offline maps with licensed sources. MapLibre canvas exists; geographic package, download management, landmarks, resource layers and physical tests remain open.
-- [ ] M8: optional FastAPI/PostGIS services and consent-based sync.
-- [ ] M9: authenticated organisation dashboard.
+- [ ] M8: optional FastAPI/PostGIS services and consent-based sync. API, migration and opaque storage prototype exist; Android opt-in client, cryptographic verification and production gates remain open.
+- [ ] M9: authenticated organisation dashboard. Next.js dashboard prototype and role keys exist; deployment, access audit and real organisation validation remain open.
 - [ ] M10: reproducible simulator and physical benchmarks.
   - Simulator source, ten scenarios and deterministic tests exist independently; physical research and radio validation remain open.
 - [ ] M11: independent security/privacy review and controlled pilot procedures.

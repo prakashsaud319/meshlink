@@ -1,0 +1,9 @@
+{
+  "name": "meshlink-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {"dev": "next dev -H 127.0.0.1", "build": "next build", "start": "next start -H 0.0.0.0", "test": "node --test tests/*.test.mjs"},
+  "dependencies": {"next": "16.5.1", "react": "19.2.3", "react-dom": "19.2.3"},
+  "devDependencies": {"@tailwindcss/postcss": "4.1.18", "tailwindcss": "4.1.18", "typescript": "5.9.3", "@types/react": "19.2.7", "@types/node": "24.10.0"}
+}
