@@ -2,7 +2,9 @@
 
 Update: official installer downloads are now managed through Windows BITS; see [toolchain-downloads.md](toolchain-downloads.md). GitHub CI can build independently of the incomplete local downloads. Root `npm test` is also available as a convenience wrapper.
 
-Install Git, Android Studio and a JDK 17 from their official distributors. This session found Git and Node, but no installed Java/ADB/Gradle/Android Studio on PATH. Python's WindowsApps alias is not proof of a Python runtime. No Python dependency is required for this Android milestone.
+Git and Node are installed. Python 3.13.17 was installed per-user from its signature-verified Python Software Foundation installer and verified with pip 26.2.2. Its exact executable is `$env:LOCALAPPDATA\Programs\Python\Python313\python.exe`; the WindowsApps `python` alias is not used. No Python package is required for this Android milestone. JDK 17 and Android Studio downloads are still managed separately.
+
+Android command-line tools 19.0 finished downloading, matched Google's official repository SHA1 `54a582f3bf73e04253602f2d1c80bd5868aac115`, and were extracted to workspace `.tools/android-sdk/cmdline-tools/latest`. Platform Tools 37.0.4 are verified and extracted to workspace `.tools/android-sdk/platform-tools`; ADB runs, with no phones attached. SDK Platform 35/build tools still require installation after a usable JDK is installed. JDK/Android Studio completion and platform-package installation must be verified before claiming a local Android build.
 
 In Android Studio SDK Manager install Android SDK Platform 35, Build Tools 35.0.0, Platform Tools and Command-line Tools (latest). Accept SDK licenses after reviewing the terms. Configure Gradle JDK 17. Do not place signing keys in the repository.
 

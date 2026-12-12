@@ -23,4 +23,6 @@ test('no location/contact/background permission slipped into manifest',async()=>
   const manifest=await read('apps/android/app/src/main/AndroidManifest.xml');
   assert.doesNotMatch(manifest,/ACCESS_BACKGROUND_LOCATION|READ_CONTACTS|SEND_SMS|foregroundServiceType/);
   assert.match(manifest,/android:allowBackup="false"/);assert.match(manifest,/usesCleartextTraffic="false"/);
+  assert.match(manifest,/android:fullBackupContent="false"/);
+  assert.match(manifest,/android:dataExtractionRules="@xml\/data_extraction_rules"/);
 });

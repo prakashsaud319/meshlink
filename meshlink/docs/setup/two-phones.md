@@ -58,4 +58,4 @@ With a test device/emulator connected, from `meshlink/apps/android`:
 .\gradlew.bat :app:connectedDebugAndroidTest
 ```
 
-These tests use isolated database/preference names and a fake transport confined to `androidTest`. They exercise persistence and controller behavior; they do not exercise real Nearby radio communication.
+Controller/storage tests use isolated database/preference names and a fake transport confined to `androidTest`; the launch test opens the actual activity without starting radios. They exercise persistence and controller behavior; they do not exercise real Nearby radio communication.

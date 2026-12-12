@@ -15,7 +15,7 @@ From the repository root:
 .\meshlink\scripts\dev-downloads.ps1 -Finalize
 ```
 
-The script never launches installers, deletes jobs or changes Windows security/virtualisation settings. Do not run a package that fails verification. Android command-line archive checksum still needs validation against vendor repository metadata. Signed Python/Docker installers show signer information during finalization. Installer versions and source URLs are recorded in `scripts/dev-downloads.json`.
+The script never launches installers, deletes jobs or changes Windows security/virtualisation settings. Do not run a package that fails verification. Android command-line tools 19.0 matched Google's vendor repository SHA1 and were extracted locally. Python 3.13.17 was signature-verified, installed per-user and its runtime/pip were checked. JDK, Android Studio and Docker remain downloading. Signed Python/Docker installers show signer information during finalization. Installer versions and source URLs are recorded in `scripts/dev-downloads.json`.
 
 Official sources:
 - https://adoptium.net/temurin/releases/?arch=x64&os=windows&package=jdk&version=17
