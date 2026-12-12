@@ -61,3 +61,23 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+  compose-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      MESHLINK_DB_PASSWORD: local_ci_password_only
+      MESHLINK_BOOTSTRAP_TOKEN: local_ci_bootstrap_token_only_123456789
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose -f meshlink/infrastructure/docker/compose.yaml config -q
+      - run: docker compose -f meshlink/infrastructure/docker/compose.yaml up --build -d
+      - name: Check loopback services
+        run: |
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:8000/health && curl --fail --silent --output /dev/null http://127.0.0.1:3000/; then exit 0; fi
+            sleep 2
+          done
+          docker compose -f meshlink/infrastructure/docker/compose.yaml logs --no-color --tail 80
+          exit 1
+      - if: always()
+        run: docker compose -f meshlink/infrastructure/docker/compose.yaml down -v
