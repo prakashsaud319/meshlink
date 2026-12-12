@@ -21,6 +21,11 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.collect
 import java.util.Date
 import java.util.Locale
+import org.maplibre.android.MapLibre
+import org.maplibre.android.maps.MapView
+import org.maplibre.android.maps.Style
+import org.maplibre.android.camera.CameraPosition
+import org.maplibre.android.geometry.LatLng
 
 /** Native, localized UI. Only real transport callbacks populate nearby devices. */
 class MainActivity : Activity() {
@@ -38,6 +43,7 @@ class MainActivity : Activity() {
     private var displayedApproval: Approval? = null
     private var pendingStart = false
     private var visible = false
+    private var mapView: MapView? = null
     private val navy = Color.rgb(16, 36, 58)
     private val secondary = Color.rgb(82, 97, 116)
     private val glassStroke = Color.rgb(192, 211, 229)
@@ -63,6 +69,7 @@ class MainActivity : Activity() {
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        MapLibre.getInstance(this)
         window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
         route = savedInstanceState?.getString("route") ?: "home"
         recipient = savedInstanceState?.getString("recipient").orEmpty()
@@ -90,6 +97,7 @@ class MainActivity : Activity() {
 
     private fun draw() {
         val current = controller ?: return
+        mapView?.onPause(); mapView?.onStop(); mapView?.onDestroy(); mapView = null
         history = null; composer = null
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -111,7 +119,7 @@ class MainActivity : Activity() {
             when (route) {
                 "nearby" -> nearby(current.state.value)
                 "chats" -> chats(current.state.value)
-                "map" -> content.addView(label(R.string.map_unavailable))
+                "map" -> mapScreen()
                 "more" -> diagnostics(current.state.value)
                 else -> home(current.state.value)
             }
@@ -127,6 +135,20 @@ class MainActivity : Activity() {
             }
         }
         setContentView(root); root.requestApplyInsets()
+    }
+    private fun mapScreen() {
+        content.addView(label(R.string.map_title, 26))
+        content.addView(label(R.string.map_data_missing, 14))
+        val view = MapView(this)
+        mapView = view
+        content.addView(view, LinearLayout.LayoutParams(-1, dp(360)))
+        view.onCreate(null)
+        view.getMapAsync { map ->
+            map.setStyle(Style.Builder().fromJson("""{"version":8,"name":"MeshLink empty offline canvas","sources":{},"layers":[{"id":"background","type":"background","paint":{"background-color":"#e5efec"}}]}"""))
+            map.cameraPosition = CameraPosition.Builder().target(LatLng(28.917, 80.333)).zoom(11.0).build()
+        }
+        if (visible) { view.onStart(); view.onResume() }
+        content.addView(label(R.string.map_attribution, 14))
     }
     private fun language() {
         content.addView(button(R.string.language) {
@@ -319,15 +341,17 @@ class MainActivity : Activity() {
     }
     override fun onResume() {
         super.onResume(); visible = true
+        mapView?.onStart(); mapView?.onResume()
         controller?.let { current -> collection = scope.launch { current.state.collect(::render) } }
         if (pendingStart) { pendingStart = false; startSession() }
     }
     override fun onPause() {
         visible = false; collection?.cancel(); controller?.stop(); authDialog?.dismiss(); displayedApproval = null
+        mapView?.onPause(); mapView?.onStop()
         super.onPause()
     }
     override fun onSaveInstanceState(outState: Bundle) { outState.putString("route", route); outState.putString("recipient", recipient); super.onSaveInstanceState(outState) }
     @Deprecated("Native back navigation compatibility")
     override fun onBackPressed() { if (route != "home") { route = "home"; draw() } else super.onBackPressed() }
-    override fun onDestroy() { controller?.close(); scope.cancel(); super.onDestroy() }
+    override fun onDestroy() { mapView?.onDestroy(); controller?.close(); scope.cancel(); super.onDestroy() }
 }

@@ -80,4 +80,7 @@
     <string name="event_receipt">%1$s · प्रापकको पुष्टि प्रशोधन गरियो</string>
     <string name="event_network_error">%1$s · नेटवर्क कार्य असफल भयो</string>
     <string name="event_storage_error">%1$s · स्थानीय भण्डारणमा त्रुटि भयो</string>
+    <string name="map_title">अफलाइन नक्सा</string>
+    <string name="map_data_missing">इजाजत प्राप्त नक्सा प्याकेज स्थापना भएको छैन। यहाँ सडक, स्रोत वा हालको उपलब्धता देखाइएको छैन। स्थान पहुँच र साझेदारी बन्द छ।</string>
+    <string name="map_attribution">विकास क्षेत्र: भीमदत्तनगर/महेन्द्रनगर, कञ्चनपुर। भविष्यको OSM डाटामा © OpenStreetMap contributors र स्रोतको मिति देखाउनुपर्छ।</string>
 </resources>
