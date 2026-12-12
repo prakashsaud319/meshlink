@@ -1,5 +1,7 @@
 # Windows 11 setup
 
+Update: official installer downloads are now managed through Windows BITS; see [toolchain-downloads.md](toolchain-downloads.md). GitHub CI can build independently of the incomplete local downloads. Root `npm test` is also available as a convenience wrapper.
+
 Install Git, Android Studio and a JDK 17 from their official distributors. This session found Git and Node, but no installed Java/ADB/Gradle/Android Studio on PATH. Python's WindowsApps alias is not proof of a Python runtime. No Python dependency is required for this Android milestone.
 
 In Android Studio SDK Manager install Android SDK Platform 35, Build Tools 35.0.0, Platform Tools and Command-line Tools (latest). Accept SDK licenses after reviewing the terms. Configure Gradle JDK 17. Do not place signing keys in the repository.
