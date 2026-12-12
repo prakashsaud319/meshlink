@@ -85,7 +85,7 @@ class MainActivity : Activity() {
         status = label(current.state.value.status, 14).apply { accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE }
         root.addView(status)
         val scroll = ScrollView(this)
-        root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1))
+        root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
         content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         scroll.addView(content)
         if (current.profile.name.isBlank()) profile() else {

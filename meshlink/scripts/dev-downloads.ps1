@@ -26,6 +26,10 @@ if ($Finalize) {
             $actual = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash
             if ($actual -ne $item.sha256) { throw "Checksum mismatch: $($item.file). Do not execute it." }
             Write-Output "SHA256 verified: $($item.file)"
+        } elseif ($item.sha1) {
+            $actual = (Get-FileHash -LiteralPath $file -Algorithm SHA1).Hash
+            if ($actual -ne $item.sha1) { throw "Vendor checksum mismatch: $($item.file). Do not execute it." }
+            Write-Output "Official repository SHA1 verified: $($item.file)"
         } elseif ($item.file.EndsWith('.exe')) {
             $signature = Get-AuthenticodeSignature -LiteralPath $file
             if ($signature.Status -ne 'Valid') { throw "Invalid signature: $($item.file). Do not execute it." }

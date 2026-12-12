@@ -10,6 +10,7 @@
     "name": "Android command-line tools",
     "file": "android-commandlinetools.zip",
     "url": "https://dl.google.com/android/repository/commandlinetools-win-13114758_latest.zip",
+    "sha1": "54a582f3bf73e04253602f2d1c80bd5868aac115",
     "sha256": null,
     "priority": "Foreground"
   },
