@@ -1,0 +1,17 @@
+metric,value
+generated,1
+delivered,1
+confirmed,1
+deliveryRatio,1
+expirationRatio,0
+medianDeliveryTicks,8
+p95DeliveryTicks,8
+transfers,3
+averageTransfersPerMessage,3
+receiptTransfers,3
+duplicateBytes,0
+peakStorageBytes,1024
+droppedForStorage,0
+acknowledgementReturnRate,1
+communicationWorkloadBytes,960
+generatedBytes,256

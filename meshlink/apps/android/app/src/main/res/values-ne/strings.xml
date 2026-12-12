@@ -1,0 +1,8 @@
+<resources>
+    <!-- Initial translation; native-speaker review required. Other strings fall back to English. -->
+    <string name="app_name">MeshLink</string><string name="home">गृह</string><string name="chats">कुराकानी</string><string name="nearby">नजिकका उपकरण</string><string name="map">नक्सा</string><string name="more">थप</string>
+    <string name="welcome">जहाँ भए पनि सम्पर्कमा रहनुहोस्।</string><string name="profile">स्थानीय प्रोफाइल बनाउनुहोस्</string><string name="name">देखिने नाम</string><string name="create">प्रोफाइल बनाउनुहोस्</string>
+    <string name="start">नजिकको सत्र सुरु गर्नुहोस्</string><string name="stop">सबै नेटवर्क गतिविधि रोक्नुहोस्</string><string name="cancel">रद्द गर्नुहोस्</string><string name="continue_action">अगाडि बढ्नुहोस्</string>
+    <string name="experimental">प्रयोगात्मक · परीक्षण सन्देश मात्र</string><string name="send">सन्देश लाममा राख्नुहोस्</string><string name="message_hint">सन्देश लेख्नुहोस्</string>
+    <string name="safe">म सुरक्षित छु</string><string name="assistance">सहायता अनुरोध</string>
+</resources>

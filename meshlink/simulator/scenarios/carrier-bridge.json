@@ -1,0 +1,38 @@
+{
+  "seed": 42,
+  "nodeCount": 5,
+  "ticks": 40,
+  "copyBudget": 8,
+  "contacts": [
+    {
+      "a": 0,
+      "b": 1,
+      "at": 2
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "at": 8
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "at": 20
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "at": 25
+    }
+  ],
+  "messages": [
+    {
+      "id": "fictional-1",
+      "at": 0,
+      "from": 0,
+      "to": 4,
+      "bytes": 256,
+      "ttl": 80
+    }
+  ]
+}

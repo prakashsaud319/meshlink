@@ -1,0 +1,153 @@
+{
+  "label": "SIMULATION — NOT LIVE NETWORK DATA",
+  "config": {
+    "seed": 42,
+    "nodeCount": 4,
+    "ticks": 30,
+    "copyBudget": 8,
+    "contacts": [
+      {
+        "a": 0,
+        "b": 1,
+        "at": 1
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "at": 4
+      },
+      {
+        "a": 2,
+        "b": 3,
+        "at": 8
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "at": 12
+      },
+      {
+        "a": 0,
+        "b": 1,
+        "at": 16
+      }
+    ],
+    "messages": [
+      {
+        "id": "fictional-1",
+        "at": 0,
+        "from": 0,
+        "to": 3,
+        "bytes": 256,
+        "ttl": 80
+      }
+    ]
+  },
+  "metrics": {
+    "generated": 1,
+    "delivered": 1,
+    "confirmed": 1,
+    "deliveryRatio": 1,
+    "expirationRatio": 0,
+    "medianDeliveryTicks": 8,
+    "p95DeliveryTicks": 8,
+    "transfers": 3,
+    "averageTransfersPerMessage": 3,
+    "receiptTransfers": 3,
+    "duplicateBytes": 0,
+    "peakStorageBytes": 1024,
+    "droppedForStorage": 0,
+    "acknowledgementReturnRate": 1,
+    "communicationWorkloadBytes": 960,
+    "generatedBytes": 256
+  },
+  "events": [
+    {
+      "type": "created",
+      "t": 0,
+      "from": 0,
+      "to": 3,
+      "id": "fictional-1"
+    },
+    {
+      "type": "relay-saved",
+      "t": 1,
+      "from": 0,
+      "to": 1,
+      "id": "fictional-1"
+    },
+    {
+      "type": "relay-saved",
+      "t": 4,
+      "from": 1,
+      "to": 2,
+      "id": "fictional-1"
+    },
+    {
+      "type": "destination-saved",
+      "t": 8,
+      "from": 2,
+      "to": 3,
+      "id": "fictional-1"
+    },
+    {
+      "type": "receipt-transfer",
+      "t": 8,
+      "from": 3,
+      "to": 2,
+      "id": "fictional-1"
+    },
+    {
+      "type": "receipt-transfer",
+      "t": 12,
+      "from": 2,
+      "to": 1,
+      "id": "fictional-1"
+    },
+    {
+      "type": "receipt-transfer",
+      "t": 16,
+      "from": 1,
+      "to": 0,
+      "id": "fictional-1"
+    },
+    {
+      "type": "sender-confirmed",
+      "t": 16,
+      "from": 1,
+      "to": 0,
+      "id": "fictional-1"
+    }
+  ],
+  "nodeStorage": [
+    {
+      "id": 0,
+      "used": 256,
+      "peak": 256
+    },
+    {
+      "id": 1,
+      "used": 256,
+      "peak": 256
+    },
+    {
+      "id": 2,
+      "used": 256,
+      "peak": 256
+    },
+    {
+      "id": 3,
+      "used": 256,
+      "peak": 256
+    }
+  ],
+  "assumptions": [
+    "Discrete ticks, not measured seconds",
+    "Durable storage modeled, not a crash-consistency implementation",
+    "No encryption/security or radio model",
+    "Inventory exchange overhead omitted",
+    "No hardware battery estimate",
+    "One modeled byte capacity per direction per tick; receipt pass adds up to 64 bytes",
+    "Movement is a bounded random walk; radio interference is not modeled"
+  ]
+}

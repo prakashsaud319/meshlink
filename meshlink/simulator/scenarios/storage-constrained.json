@@ -1,0 +1,168 @@
+{
+  "seed": 42,
+  "nodeCount": 25,
+  "ticks": 100,
+  "storageBytes": 300,
+  "messages": [
+    {
+      "id": "fictional-0",
+      "at": 0,
+      "from": 0,
+      "to": 24,
+      "bytes": 256,
+      "ttl": 80
+    },
+    {
+      "id": "fictional-1",
+      "at": 1,
+      "from": 0,
+      "to": 24,
+      "bytes": 256,
+      "ttl": 80
+    },
+    {
+      "id": "fictional-2",
+      "at": 2,
+      "from": 0,
+      "to": 24,
+      "bytes": 256,
+      "ttl": 80
+    },
+    {
+      "id": "fictional-3",
+      "at": 3,
+      "from": 0,
+      "to": 24,
+      "bytes": 256,
+      "ttl": 80
+    },
+    {
+      "id": "fictional-4",
+      "at": 4,
+      "from": 0,
+      "to": 24,
+      "bytes": 256,
+      "ttl": 80
+    },
+    {
+      "id": "fictional-5",
+      "at": 0,
+      "from": 0,
+      "to": 24,
+      "bytes": 256,
+      "ttl": 80
+    },
+    {
+      "id": "fictional-6",
+      "at": 1,
+      "from": 0,
+      "to": 24,
+      "bytes": 256,
+      "ttl": 80
+    },
+    {
+      "id": "fictional-7",
+      "at": 2,
+      "from": 0,
+      "to": 24,
+      "bytes": 256,
+      "ttl": 80
+    },
+    {
+      "id": "fictional-8",
+      "at": 3,
+      "from": 0,
+      "to": 24,
+      "bytes": 256,
+      "ttl": 80
+    },
+    {
+      "id": "fictional-9",
+      "at": 4,
+      "from": 0,
+      "to": 24,
+      "bytes": 256,
+      "ttl": 80
+    },
+    {
+      "id": "fictional-10",
+      "at": 0,
+      "from": 0,
+      "to": 24,
+      "bytes": 256,
+      "ttl": 80
+    },
+    {
+      "id": "fictional-11",
+      "at": 1,
+      "from": 0,
+      "to": 24,
+      "bytes": 256,
+      "ttl": 80
+    },
+    {
+      "id": "fictional-12",
+      "at": 2,
+      "from": 0,
+      "to": 24,
+      "bytes": 256,
+      "ttl": 80
+    },
+    {
+      "id": "fictional-13",
+      "at": 3,
+      "from": 0,
+      "to": 24,
+      "bytes": 256,
+      "ttl": 80
+    },
+    {
+      "id": "fictional-14",
+      "at": 4,
+      "from": 0,
+      "to": 24,
+      "bytes": 256,
+      "ttl": 80
+    },
+    {
+      "id": "fictional-15",
+      "at": 0,
+      "from": 0,
+      "to": 24,
+      "bytes": 256,
+      "ttl": 80
+    },
+    {
+      "id": "fictional-16",
+      "at": 1,
+      "from": 0,
+      "to": 24,
+      "bytes": 256,
+      "ttl": 80
+    },
+    {
+      "id": "fictional-17",
+      "at": 2,
+      "from": 0,
+      "to": 24,
+      "bytes": 256,
+      "ttl": 80
+    },
+    {
+      "id": "fictional-18",
+      "at": 3,
+      "from": 0,
+      "to": 24,
+      "bytes": 256,
+      "ttl": 80
+    },
+    {
+      "id": "fictional-19",
+      "at": 4,
+      "from": 0,
+      "to": 24,
+      "bytes": 256,
+      "ttl": 80
+    }
+  ]
+}

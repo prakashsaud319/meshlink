@@ -1,0 +1,13 @@
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import path from 'node:path';
+import {simulate} from './simulator.mjs';
+const file=process.argv[2]??'simulator/scenarios/direct.json';
+const config=JSON.parse(await readFile(file,'utf8'));
+const output=simulate(config), name=path.basename(file,'.json'), dir='simulator/reports';
+await mkdir(dir,{recursive:true});
+await writeFile(`${dir}/${name}.json`,JSON.stringify(output,null,2)+'\n');
+await writeFile(`${dir}/${name}.csv`,'metric,value\n'+Object.entries(output.metrics).map(([k,v])=>`${k},${v??''}`).join('\n')+'\n');
+await writeFile(`${dir}/${name}.md`,`# SIMULATION — NOT LIVE NETWORK DATA\n\nSeed: ${config.seed??42}. Policy: ${config.policy??'spray'}.\n\n${Object.entries(output.metrics).map(([k,v])=>`- ${k}: ${v??'unavailable'}`).join('\n')}\n\n## Assumptions\n\n${output.assumptions.map(a=>`- ${a}`).join('\n')}\n\nNo physical delivery, radio range or battery measurements are represented.\n`);
+const delivered=output.metrics.deliveryRatio*400;
+await writeFile(`${dir}/${name}.svg`,`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="160" role="img" aria-label="Simulated delivery ratio"><rect width="640" height="160" fill="#F5F7FA"/><text x="20" y="30" font-family="sans-serif" font-size="16">SIMULATION — NOT LIVE NETWORK DATA</text><rect x="20" y="60" width="400" height="32" fill="#DCE3EB"/><rect x="20" y="60" width="${delivered}" height="32" fill="#1263CE"/><text x="20" y="125" font-family="sans-serif" font-size="16">Simulated delivery: ${(output.metrics.deliveryRatio*100).toFixed(1)}%</text></svg>`);
+console.log(output.label);console.log(JSON.stringify(output.metrics,null,2));

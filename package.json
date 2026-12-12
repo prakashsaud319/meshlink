@@ -1,0 +1,8 @@
+{
+  "name": "meshlink-workspace",
+  "private": true,
+  "scripts": {
+    "test": "npm --prefix meshlink test",
+    "simulate": "npm --prefix meshlink run simulate --"
+  }
+}

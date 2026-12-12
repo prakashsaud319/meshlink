@@ -1,0 +1,24 @@
+{
+  "seed": 42,
+  "nodeCount": 2,
+  "ticks": 20,
+  "policy": "direct",
+  "contacts": [
+    {
+      "a": 0,
+      "b": 1,
+      "at": 2,
+      "duration": 2
+    }
+  ],
+  "messages": [
+    {
+      "id": "fictional-1",
+      "at": 0,
+      "from": 0,
+      "to": 1,
+      "bytes": 256,
+      "ttl": 80
+    }
+  ]
+}
