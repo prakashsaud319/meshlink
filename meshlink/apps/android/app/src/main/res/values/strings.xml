@@ -23,4 +23,36 @@
     <string name="map_unavailable">Offline maps are not implemented in this build. No map data or location is collected.</string><string name="settings_note">Relaying: disabled\nInternet gateway: disabled\nLocation sharing: off\nCloud upload: unavailable\nLocal database: app-private, not encrypted at rest\nSession: foreground only, 15-minute maximum</string>
     <string name="safe">I’m Safe</string><string name="assistance">Request assistance</string><string name="future">This feature is planned. No check-in or assistance request has been sent.</string>
     <string name="language">English / नेपाली</string><string name="language_review">Nepali translation needs native-speaker review.</string><string name="saved_profile">Local profile: %1$s</string>
+    <string name="retry_action">Retry</string>
+    <string name="android_settings">Open wireless settings</string>
+    <string name="app_settings">Review app permissions</string>
+    <string name="hardware_unavailable">This device has no usable Bluetooth adapter. Local drafts and history remain available.</string>
+    <string name="bluetooth_off">Bluetooth is off. Enable it in wireless settings, then start the session again.</string>
+    <string name="wifi_off">Wi-Fi is off. Enable the radio in wireless settings; you do not need to connect it to the internet.</string>
+    <string name="location_service_off">This Android version needs Location services enabled for discovery. MeshLink does not read your coordinates. Enable the service if you want to start a nearby session.</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="peer_discovered">Discovered · not connected</string>
+    <string name="peer_requesting">Connection requested</string>
+    <string name="peer_approval">Waiting for code comparison</string>
+    <string name="peer_negotiating">Negotiating protocol · not ready for messages</string>
+    <string name="peer_connected">Approved direct protocol session</string>
+    <string name="peer_disconnected">Disconnected · reconnect to exchange messages</string>
+    <string name="diagnostics">Network diagnostics</string>
+    <string name="pending_count">Pending outgoing messages: %1$d</string>
+    <string name="transfer_count">Completed transport payloads this session: %1$d · not destination receipts</string>
+    <string name="rejected_count">Rejected invalid frames: %1$d</string>
+    <string name="last_exchange">Last recorded local exchange: %1$s</string>
+    <string name="not_recorded">Not recorded</string>
+    <string name="diagnostic_events">Recent local events</string>
+    <string name="event_started">%1$s · Nearby session started</string>
+    <string name="event_stopped">%1$s · Nearby session stopped</string>
+    <string name="event_found">%1$s · A nearby endpoint was discovered</string>
+    <string name="event_approval">%1$s · Connection approval requested</string>
+    <string name="event_connected">%1$s · Direct protocol session established</string>
+    <string name="event_disconnected">%1$s · Peer disconnected</string>
+    <string name="event_rejected">%1$s · Invalid frame rejected</string>
+    <string name="event_saved">%1$s · Incoming message persisted before receipt</string>
+    <string name="event_receipt">%1$s · Destination receipt processed</string>
+    <string name="event_network_error">%1$s · Network operation failed</string>
+    <string name="event_storage_error">%1$s · Local storage error</string>
 </resources>
