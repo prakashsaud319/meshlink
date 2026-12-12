@@ -1,6 +1,6 @@
 # Android development
 
-Open `apps/android` in Android Studio. JDK 17, SDK 35, AGP 8.9.2 and Gradle 8.11.1 are pinned. See windows.md for exact build commands. The wrapper files are committed; global Gradle is unnecessary.
+Open `apps/android` in Android Studio. JDK 17, SDK 35, Kotlin Android 2.4.10, AGP 8.9.2 and Gradle 8.11.1 are pinned. See windows.md for build commands and [two-phones.md](two-phones.md) for exact installation instructions. The wrapper files are committed; global Gradle is unnecessary.
 
 On each owner-controlled test phone, enable Developer options and USB debugging; approve the computer's RSA prompt on the phone. Use `adb devices -l` to verify serials. Install the same debug APK on two phones with usable Google Play services. Emulator results are not physical radio evidence.
 

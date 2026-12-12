@@ -6,9 +6,11 @@ Experimental engineering build. Test messages only. No claim of emergency-servic
 
 Start with [PROJECT_STATUS.md](PROJECT_STATUS.md), [Windows setup](docs/setup/windows.md), and [physical verification](docs/testing/physical-devices.md). The complete supplied requirements are preserved in [PRODUCT_BRIEF.md](PRODUCT_BRIEF.md).
 
-Implemented source: native Android UI, local profile, explicit runtime permissions, real Nearby Connections cluster transport, authentication-code approval, protocol negotiation, Room-backed direct message queue, bounded retry, receiver persistence before receipt, duplicate suppression, English and partial Nepali resources. No sample peers are injected.
+Implemented source: Kotlin native Android UI, local profile, version-aware runtime permissions, real Nearby Connections cluster transport, authentication-code approval, protocol negotiation, Room-backed direct message queue, bounded retry, receiver persistence before receipt, duplicate suppression and initial English/Nepali resources. No sample peers are injected.
 
-The current implementation uses Java 17 and observable controller callbacks; Kotlin Flow/Compose adoption remains an architectural follow-up. A persistent UUID is a routing reference, **not a cryptographic identity**. The build deliberately has no relay, gateway, cloud upload or sensitive operational mode.
+The Android app uses Kotlin and StateFlow with JVM target 17. The compatible Room schema/DAO and standalone wire protocol remain Java. A persistent UUID is a routing reference, **not a cryptographic identity**. The build deliberately has no relay, gateway, cloud upload or sensitive operational mode.
+
+Follow [the two-phone installation guide](docs/setup/two-phones.md) for exact APK build/install commands and an honest offline verification procedure. [Foundation coverage](docs/testing/android-foundation.md) maps the fifteen requested requirements to implementation and evidence gates.
 
 ```powershell
 cd apps\android

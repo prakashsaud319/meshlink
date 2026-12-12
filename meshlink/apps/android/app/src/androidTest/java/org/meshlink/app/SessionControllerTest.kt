@@ -120,6 +120,14 @@ class SessionControllerTest {
         assertEquals(1, controller.state.value.rejectedFrames); assertEquals(0, store.messages().count())
         assertTrue(fake.sent.none { it.kind == Frame.Kind.RECEIPT })
     }
+    @Test fun networkFailureClearsSessionsAndAllowsManualRestart() {
+        connect(); main { fake.events.problem() }
+        assertFalse(controller.state.value.running)
+        assertTrue(controller.state.value.peers.isEmpty())
+        assertEquals(R.string.network_error, controller.state.value.status)
+        main { controller.start() }
+        assertTrue(controller.state.value.running)
+    }
     private class FakeTransport(val events: Transport.Events, private val database: Store) : Transport {
         val sent = CopyOnWriteArrayList<Frame>()
         var accepted = false

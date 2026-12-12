@@ -40,7 +40,9 @@ internal class NearbyTransport(context: Context, private val events: Transport.E
                 client.rejectConnection(endpointId); return@guarded
             }
             pending.add(endpointId)
-            events.approval(endpointId, info.endpointName.take(64), info.authenticationDigits)
+            val code = info.authenticationDigits
+            if (code.isNullOrBlank()) { pending.remove(endpointId); client.rejectConnection(endpointId); events.problem(); return@guarded }
+            events.approval(endpointId, info.endpointName.take(64), code)
         }
         override fun onConnectionResult(endpointId: String, result: ConnectionResolution) {
             if (epoch != generation) return
@@ -107,7 +109,7 @@ internal class NearbyTransport(context: Context, private val events: Transport.E
     }
 
     override fun send(endpoint: String, bytes: ByteArray, failed: () -> Unit) {
-        if (!running || endpoint !in active) { failed(); return }
+        if (!running || endpoint !in active || outbound.size >= 128) { failed(); return }
         try {
             val payload = Payload.fromBytes(bytes)
             outbound[payload.id] = failed

@@ -58,6 +58,7 @@
     <string name="peer_discovered">भेटियो · जडान भएको छैन</string>
     <string name="peer_requesting">जडान अनुरोध गरिएको छ</string>
     <string name="peer_approval">कोड तुलना पर्खिरहेको छ</string>
+    <string name="peer_approved">यस फोनमा स्वीकृत भयो · अर्को फोन पर्खिरहेको छ</string>
     <string name="peer_negotiating">प्रोटोकल मिलाइँदैछ · सन्देशका लागि तयार छैन</string>
     <string name="peer_connected">स्वीकृत प्रत्यक्ष प्रोटोकल सत्र</string>
     <string name="peer_disconnected">जडान छुटेको छ · सन्देश साट्न फेरि जोड्नुहोस्</string>

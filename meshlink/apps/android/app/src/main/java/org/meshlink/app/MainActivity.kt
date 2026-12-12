@@ -147,7 +147,7 @@ class MainActivity : Activity() {
             content.addView(label(phaseLabel(peer.phase), 14))
             if (peer.phase in setOf(PeerPhase.DISCOVERED, PeerPhase.DISCONNECTED)) {
                 content.addView(button(R.string.connect) { controller?.request(peer.endpoint) })
-            } else if (peer.phase in setOf(PeerPhase.CONNECTED, PeerPhase.NEGOTIATING)) {
+            } else if (peer.phase in setOf(PeerPhase.CONNECTED, PeerPhase.NEGOTIATING, PeerPhase.APPROVED)) {
                 content.addView(button(R.string.disconnect) { controller?.disconnect(peer.endpoint) })
             }
         }
@@ -156,6 +156,7 @@ class MainActivity : Activity() {
         PeerPhase.DISCOVERED -> R.string.peer_discovered
         PeerPhase.REQUESTING -> R.string.peer_requesting
         PeerPhase.AWAITING_APPROVAL -> R.string.peer_approval
+        PeerPhase.APPROVED -> R.string.peer_approved
         PeerPhase.NEGOTIATING -> R.string.peer_negotiating
         PeerPhase.CONNECTED -> R.string.peer_connected
         PeerPhase.DISCONNECTED -> R.string.peer_disconnected

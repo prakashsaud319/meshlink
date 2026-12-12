@@ -34,6 +34,7 @@
     <string name="peer_discovered">Discovered · not connected</string>
     <string name="peer_requesting">Connection requested</string>
     <string name="peer_approval">Waiting for code comparison</string>
+    <string name="peer_approved">Approved locally · waiting for the other phone</string>
     <string name="peer_negotiating">Negotiating protocol · not ready for messages</string>
     <string name="peer_connected">Approved direct protocol session</string>
     <string name="peer_disconnected">Disconnected · reconnect to exchange messages</string>

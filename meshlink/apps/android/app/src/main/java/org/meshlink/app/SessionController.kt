@@ -12,7 +12,7 @@ import org.meshlink.protocol.Frame
 import java.util.UUID
 import java.util.concurrent.Executors
 
-internal enum class PeerPhase { DISCOVERED, REQUESTING, AWAITING_APPROVAL, NEGOTIATING, CONNECTED, DISCONNECTED }
+internal enum class PeerPhase { DISCOVERED, REQUESTING, AWAITING_APPROVAL, APPROVED, NEGOTIATING, CONNECTED, DISCONNECTED }
 internal data class Peer(val endpoint: String, val alias: String, val phase: PeerPhase)
 internal data class Approval(val endpoint: String, val alias: String, val code: String)
 internal data class MessageItem(val id: String, val peer: String, val body: String, val state: String, val incoming: Boolean, val created: Long)
@@ -96,7 +96,7 @@ internal class SessionController(
         if (closed || state.value.storageError || state.value.running || state.value.starting) return
         val current = ++epoch
         alias = "ML-${UUID.randomUUID().toString().take(8)}"
-        publish { it.copy(status = R.string.starting, starting = true) }
+        publish { it.copy(status = R.string.starting, starting = true, transfers = 0) }
         transport.start(alias)
         timers.postDelayed({ if (current == epoch && state.value.starting) { stop(); problem() } }, 30_000)
     }
@@ -115,7 +115,7 @@ internal class SessionController(
     }
     override fun found(endpoint: String, alias: String) {
         if (!state.value.running && !state.value.starting) return
-        if (peers[endpoint]?.phase !in setOf(PeerPhase.CONNECTED, PeerPhase.NEGOTIATING, PeerPhase.AWAITING_APPROVAL, PeerPhase.REQUESTING)) {
+        if (peers[endpoint]?.phase !in setOf(PeerPhase.CONNECTED, PeerPhase.NEGOTIATING, PeerPhase.APPROVED, PeerPhase.AWAITING_APPROVAL, PeerPhase.REQUESTING)) {
             peers[endpoint] = Peer(endpoint, alias.take(64), PeerPhase.DISCOVERED); event(EventKind.PEER_FOUND)
         }
         publish()
@@ -141,7 +141,7 @@ internal class SessionController(
     }
     fun approve(endpoint: String, accept: Boolean) {
         if (!state.value.running || approvals.remove(endpoint) == null) return
-        peers[endpoint]?.let { peers[endpoint] = it.copy(phase = if (accept) PeerPhase.NEGOTIATING else PeerPhase.DISCONNECTED) }
+        peers[endpoint]?.let { peers[endpoint] = it.copy(phase = if (accept) PeerPhase.APPROVED else PeerPhase.DISCONNECTED) }
         publish(); transport.approve(endpoint, accept)
     }
     override fun connected(endpoint: String) {
@@ -164,6 +164,7 @@ internal class SessionController(
         publish()
     }
     override fun problem() {
+        stop()
         publish { it.copy(status = R.string.network_error, starting = false) }; event(EventKind.NETWORK_ERROR)
     }
     override fun transferred() { publish { it.copy(transfers = it.transfers + 1, lastExchange = now()) } }
@@ -183,6 +184,7 @@ internal class SessionController(
             publish(); event(EventKind.PEER_CONNECTED); flush(); return
         }
         if (sessions[endpoint] != frame.sender || frame.recipient != profile.identity) { rejectFrame(); return }
+        if (frame.kind == Frame.Kind.TEXT && frame.body.isBlank()) { rejectFrame(); return }
         val acceptedEpoch = epoch
         database {
             val existing = store.messages().find(frame.id.toString())
@@ -241,11 +243,13 @@ internal class SessionController(
         val currentPeers = sessions.toMap()
         val acceptedEpoch = epoch
         database {
+            var attempts = 0
             for (message in store.messages().pending()) {
                 val state = Delivery.recover(Delivery.State.valueOf(message.state), message.expires, now())
                 if (state == Delivery.State.EXPIRED) { message.state = state.name; store.messages().update(message); continue }
                 if (message.retryAt > now()) continue
                 val endpoint = currentPeers.entries.firstOrNull { it.value.toString() == message.peer }?.key ?: continue
+                if (attempts++ >= 16) break
                 message.state = "TRANSFERRING"
                 message.retryAt = now() + Delivery.retryDelay(message.attempts++, Math.random())
                 store.messages().update(message)
