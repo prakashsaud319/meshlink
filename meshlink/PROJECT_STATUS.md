@@ -1,8 +1,8 @@
 # MeshLink project status
 
-Session date: 2026-12-12 (Asia/Kathmandu). Current milestone: **M1 — Kotlin native Android communication foundation**. Physical two-phone communication remains **UNVERIFIED**.
+Session date: 2026-12-12 (Asia/Kathmandu). Current work: **optional FastAPI/PostGIS service and organisation dashboard**; Android M1 remains a separate hardware gate. Physical two-phone communication remains **UNVERIFIED**.
 
-Repository: https://github.com/prakashsaud319/meshlink (private). Current branch: `codex/kotlin-android-foundation`. Draft PR: https://github.com/prakashsaud319/meshlink/pull/6, stacked on sprint bootstrap PR #5. The complete master brief and existing project documentation were reviewed; the supplied navigation diagram is retained as a product reference. The active scope is the fifteen Android foundation requirements, not unrelated web/dashboard work.
+Repository: https://github.com/prakashsaud319/meshlink (private). Current branch: `codex/optional-backend-dashboard`. Draft PR: https://github.com/prakashsaud319/meshlink/pull/7, stacked on the Android foundation PR #6. The complete master brief and existing project documentation were reviewed; the supplied navigation diagram is retained as a product reference. This branch adds the owner-requested optional services while keeping the offline Android path independent.
 
 ## Implemented source
 
@@ -80,3 +80,11 @@ Commit `245a996` applies translucent rounded panels, cool borders, restrained el
 ## Offline geography — 2026-12-12
 
 MapLibre Android 13.5.5 OpenGL dependency and a local empty development canvas were added on branch `codex/kotlin-android-foundation`. No map tile package, offline region download UI, saved landmark, current resource layer or location sharing is implemented. A resumable Geofabrik Nepal raw-source download is queued locally; it is not bundled or rendered. Map data licensing and remaining work are recorded in docs/architecture/offline-map-data.md. CI run [48989865424](https://github.com/prakashsaud319/meshlink/actions/runs/48989865424) passed repository checks, Android build/lint/unit checks, secret scanning and the Android emulator suite for the MapLibre canvas. No map-package rendering or offline-download test was possible because no package is installed. Do not mark M7 complete.
+
+## Optional backend and dashboard — 2026-12-12
+
+- FastAPI prototype with one-time local bootstrap, organisation-scoped role keys, device registration, bounded opaque envelope and receipt storage, assistance/resource/announcement records, audit history and aggregate-only analytics. Server receipt storage is explicitly **unverified** and never changes Android delivery state. Android has no online client or mandatory authentication.
+- PostgreSQL 17/PostGIS 3.5 initial Alembic migration with a generated geography resource column and spatial index. A loopback-only Docker Compose setup defines database, API and Next.js dashboard. The dashboard proxies actual API responses and presents loading, empty, offline, error and permission-denied states.
+- Local Python tests: **5 passed** on isolated SQLite; fresh SQLite migration and `alembic check` passed. Dashboard status tests: **2 passed**. Root repository tests: **25 passed**. Generated OpenAPI snapshot contains **15 paths**.
+- [Optional-services CI run 48993457302](https://github.com/prakashsaud319/meshlink/actions/runs/48993457302) passed API tests, PostgreSQL/PostGIS migration and schema check, dashboard unit tests and Next.js production build. [Optional-services CI run 48993683187](https://github.com/prakashsaud319/meshlink/actions/runs/48993683187) also passed the full loopback Docker Compose smoke test: PostGIS, FastAPI `/health` and the dashboard responded. Local `npm ci` hit a registry idle timeout; Docker Desktop is not installed here, so no Windows-local container startup is claimed.
+- No production authentication, Android envelope generation/verification, device-side online sync, public deployment or real organisation data exists. Private data should not be entered in this prototype. Use fictional records only.
